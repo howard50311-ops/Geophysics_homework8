@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重力探勘小筆記｜大地均衡 × 自由空間異常 × 布蓋異常</title>
+<meta name="description" content="地物作業 8 互動閱讀筆記：用淺色手繪風、互動圖解與小算盤，搞懂大地均衡、自由空間異常與布蓋異常。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   0. Tokens & Base
+   ========================================================= */
+:root{
+  --paper:#FFFBF2;
+  --paper-2:#FFF6E6;
+  --ink:#4A3F35;
+  --ink-soft:#7C6C5C;
+  --ink-faint:#B8A996;
+  --mint:#D7EFE2;
+  --mint-d:#5FA98C;
+  --peach:#FFE0CE;
+  --peach-d:#E58B6B;
+  --sky:#DCEEF9;
+  --sky-d:#5E9CC6;
+  --butter:#FFF1BF;
+  --butter-d:#C79A36;
+  --lav:#E9DFF6;
+  --lav-d:#8E73BA;
+  --coral:#FF9F8A;
+  --coral-d:#D96C57;
+  --blue:#8FB8E8;
+  --blue-d:#4F79B8;
+  --card:#FFFDF8;
+  --shadow:5px 6px 0 rgba(74,63,53,.13);
+  --radius:255px 18px 225px 18px / 18px 225px 18px 255px;
+  --radius-2:18px 225px 18px 255px / 255px 18px 225px 18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important;}
+html{scroll-behavior:smooth; scroll-padding-top:96px;}
+body{
+  margin:0;
+  font-family:'LXGW WenKai TC','DFKai-SB','BiauKai','Kaiti TC','KaiTi','Microsoft JhengHei',sans-serif;
+  color:var(--ink);
+  font-size:18px;
+  line-height:1.85;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(440px circle at 6% 12%, rgba(255,214,190,.50), transparent 70%),
+    radial-gradient(480px circle at 94% 22%, rgba(196,232,214,.50), transparent 70%),
+    radial-gradient(500px circle at 10% 82%, rgba(221,208,244,.42), transparent 70%),
+    radial-gradient(440px circle at 90% 74%, rgba(255,238,180,.42), transparent 70%),
+    radial-gradient(rgba(74,63,53,.085) 1.2px, transparent 1.3px);
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,26px 26px;
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+b,strong{font-weight:700;}
+a{color:var(--blue-d);}
+sub,sup{font-size:.72em;}
+button{font-family:inherit;}
+:focus-visible{outline:3px dashed var(--sky-d); outline-offset:3px; border-radius:8px;}
+.wrap{width:min(1080px, 100% - 40px); margin-inline:auto;}
+.caveat{font-family:'Caveat','LXGW WenKai TC',cursive;}
+
+/* =========================================================
+   1. Fixed UI: progress, topbar, to-top
+   ========================================================= */
+.progress{position:fixed; top:0; left:0; right:0; height:6px; z-index:400; background:rgba(74,63,53,.06);}
+.progress span{display:block; height:100%; width:0%; border-radius:0 6px 6px 0;
+  background:linear-gradient(90deg,var(--coral),var(--butter),var(--mint-d),var(--sky-d),var(--lav-d));}
+.topbar{position:sticky; top:0; z-index:300; padding:10px 0 6px; background:linear-gradient(180deg, rgba(255,251,242,.96) 65%, rgba(255,251,242,0));}
+.nav{
+  display:flex; align-items:center; gap:14px;
+  width:min(1120px, 100% - 28px); margin-inline:auto;
+  padding:7px 14px 7px 18px;
+  background:rgba(255,253,248,.94); border:2.5px solid var(--ink); border-radius:999px;
+  box-shadow:3px 4px 0 rgba(74,63,53,.16); backdrop-filter:blur(6px);
+}
+.brand{flex:0 0 auto; font-weight:700; font-size:17px; text-decoration:none; color:var(--ink); white-space:nowrap;}
+.nav-links{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; margin-left:auto; padding:2px;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{
+  flex:0 0 auto; font-size:15.5px; font-weight:700; text-decoration:none; color:var(--ink-soft);
+  padding:4px 12px; border-radius:999px; border:2px solid transparent; white-space:nowrap; transition:.2s;
+}
+.nav-links a:hover{color:var(--ink); background:var(--paper-2);}
+.nav-links a.active{color:var(--ink); background:var(--butter); border-color:var(--ink); rotate:-1.5deg;}
+.to-top{
+  position:fixed; right:18px; bottom:18px; z-index:250;
+  width:50px; height:50px; display:grid; place-items:center;
+  font-size:22px; font-weight:700; text-decoration:none; color:var(--ink);
+  background:var(--mint); border:2.5px solid var(--ink); border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;
+  box-shadow:3px 4px 0 rgba(74,63,53,.22);
+  opacity:0; translate:0 14px; pointer-events:none; transition:opacity .3s, translate .3s, background .2s;
+}
+.to-top.show{opacity:1; translate:0 0; pointer-events:auto;}
+.to-top:hover{background:var(--butter); rotate:-6deg;}
+
+/* =========================================================
+   2. Reusable pieces
+   ========================================================= */
+.card{
+  position:relative; background:var(--card); border:2.6px solid var(--ink);
+  border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 28px;
+}
+.card.alt-radius{border-radius:var(--radius-2);}
+.tape::before{
+  content:""; position:absolute; top:-15px; left:50%; width:92px; height:25px;
+  translate:-50% 0; rotate:-3deg;
+  background:repeating-linear-gradient(45deg, rgba(255,255,255,.38) 0 6px, transparent 6px 12px), var(--tape,var(--butter));
+  border-left:2px dashed rgba(74,63,53,.22); border-right:2px dashed rgba(74,63,53,.22);
+  box-shadow:0 2px 0 rgba(74,63,53,.08);
+}
+.tilt-l{rotate:-0.7deg;}
+.tilt-r{rotate:0.7deg;}
+.hl{
+  background:linear-gradient(180deg, transparent 52%, var(--hl,var(--butter)) 52%, var(--hl,var(--butter)) 93%, transparent 93%);
+  padding:0 .12em; border-radius:4px;
+}
+.hl-mint{--hl:#C9EBDA;} .hl-peach{--hl:#FFD4BE;} .hl-sky{--hl:#CBE6F7;}
+.hl-butter{--hl:#FFEBA6;} .hl-lav{--hl:#E0D2F4;} .hl-coral{--hl:#FFC9BC;}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font:inherit; font-weight:700; font-size:17px; line-height:1.4; text-decoration:none; color:var(--ink);
+  background:var(--butter); border:2.5px solid var(--ink); border-radius:var(--radius);
+  padding:10px 21px; box-shadow:3px 4px 0 var(--ink); cursor:pointer;
+  transition:translate .16s ease, box-shadow .16s ease, background .2s ease;
+}
+.btn:hover{translate:-2px -2px; box-shadow:5px 6px 0 var(--ink);}
+.btn:active{translate:1px 1px; box-shadow:1px 1px 0 var(--ink);}
+.btn-mint{background:var(--mint);} .btn-sky{background:var(--sky);} .btn-peach{background:var(--peach);} .btn-lav{background:var(--lav);}
+.btn-sm{font-size:15.5px; padding:6px 16px; box-shadow:2px 3px 0 var(--ink);}
+
+.pill{
+  font:inherit; font-size:15px; font-weight:700; color:var(--ink); background:var(--paper-2);
+  border:2.2px solid var(--ink); border-radius:999px; padding:3px 14px; cursor:pointer;
+  box-shadow:2px 2px 0 rgba(74,63,53,.2); transition:.18s;
+}
+.pill:hover{background:var(--mint); translate:-1px -1px; box-shadow:3px 3px 0 rgba(74,63,53,.24);}
+
+.seg{
+  display:inline-flex; flex-wrap:wrap; gap:4px; padding:5px; background:var(--card);
+  border:2.5px solid var(--ink); border-radius:999px; box-shadow:3px 4px 0 rgba(74,63,53,.16);
+  --seg-active:var(--mint);
+}
+.seg button{
+  font:inherit; font-weight:700; font-size:16.5px; border:2px solid transparent; background:transparent;
+  border-radius:999px; padding:6px 18px; cursor:pointer; color:var(--ink-soft); transition:.2s;
+}
+.seg button:hover{color:var(--ink);}
+.seg button.active{background:var(--seg-active); border-color:var(--ink); color:var(--ink); box-shadow:2px 2px 0 rgba(74,63,53,.18);}
+
+.section{padding:64px 0 10px; scroll-margin-top:92px;}
+.sec-head{margin-bottom:26px; max-width:850px;}
+.kicker{
+  display:inline-block; font-size:15px; font-weight:700; letter-spacing:.05em;
+  padding:2px 16px; margin-bottom:10px; background:var(--mint);
+  border:2.2px solid var(--ink); border-radius:999px; box-shadow:2px 3px 0 rgba(74,63,53,.18); rotate:-1.4deg;
+}
+.kicker-peach{background:var(--peach);} .kicker-sky{background:var(--sky);}
+.kicker-lav{background:var(--lav);} .kicker-butter{background:var(--butter);}
+h1,h2,h3,h4{line-height:1.4; letter-spacing:.01em;}
+h2{font-size:clamp(1.75rem, 3.4vw, 2.5rem); margin:2px 0 8px;}
+h3{font-size:1.26rem; margin:0 0 8px;}
+h4{font-size:1.05rem; margin:0 0 4px;}
+.lead{font-size:1.06rem; color:var(--ink-soft); margin:0;}
+.squiggle{display:block; width:150px; height:12px; margin-top:0; fill:none; stroke:var(--peach-d); stroke-width:4.5; stroke-linecap:round;}
+.squiggle.sq-mint{stroke:var(--mint-d);} .squiggle.sq-sky{stroke:var(--sky-d);}
+.squiggle.sq-lav{stroke:var(--lav-d);} .squiggle.sq-butter{stroke:var(--butter-d);}
+.small{font-size:.86em; color:var(--ink-soft);}
+.section-foot-note{font-size:15px; color:var(--ink-soft); margin:12px 4px 0;}
+
+.reveal{opacity:0; translate:0 22px; transition:opacity .75s ease, translate .75s cubic-bezier(.2,.8,.25,1);}
+.reveal.in{opacity:1; translate:0 0;}
+
+.sticky-note{
+  position:relative; padding:16px 22px; background:var(--butter);
+  border:2.5px solid var(--ink); border-radius:12px 160px 16px 160px / 160px 16px 160px 12px;
+  box-shadow:var(--shadow);
+}
+.sticky-note.mint-note{background:var(--mint); border-radius:160px 14px 160px 16px / 14px 160px 16px 160px;}
+
+/* =========================================================
+   3. Hero
+   ========================================================= */
+.hero{display:grid; grid-template-columns:1.06fr .94fr; gap:26px; align-items:center; padding-top:34px; padding-bottom:22px;}
+.eyebrow{
+  display:inline-block; margin:0 0 12px; font-size:15.5px; font-weight:700; color:var(--ink);
+  background:var(--mint); border:2.2px solid var(--ink); border-radius:999px; padding:3px 16px;
+  box-shadow:2px 3px 0 rgba(74,63,53,.16); rotate:-1.2deg;
+}
+.hero h1{font-size:clamp(2.35rem, 5.4vw, 3.9rem); margin:6px 0 14px; line-height:1.32;}
+.hero-sub{font-size:1.1rem; color:var(--ink-soft); margin:0 0 22px; max-width:560px;}
+.hero-sub b{color:var(--ink);}
+.hero-cta{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:16px;}
+.hero-note{font-size:14.5px; color:var(--ink-soft); margin:0;}
+.hero-art{position:relative; cursor:pointer; user-select:none;}
+.hero-svg{display:block; width:100%; height:auto; filter:drop-shadow(6px 8px 0 rgba(74,63,53,.08));}
+.hero-svg .float-slow{animation:floaty 5.5s ease-in-out infinite; transform-origin:394px 60px;}
+.hero-svg .float-slower{animation:floaty 7s ease-in-out infinite reverse;}
+@keyframes floaty{0%,100%{translate:0 0;} 50%{translate:0 -7px;}}
+.hero-root{transition:opacity .3s;}
+.chip{
+  position:absolute; max-width:200px; padding:8px 14px 9px; font-size:16px; font-weight:700; line-height:1.4;
+  background:var(--card); border:2.4px solid var(--ink); border-radius:18px 60px 20px 60px / 60px 20px 60px 18px;
+  box-shadow:3px 4px 0 rgba(74,63,53,.2); pointer-events:none;
+  opacity:0; scale:.82; translate:0 8px; rotate:-2deg; transition:opacity .3s ease, scale .3s ease, translate .3s ease;
+}
+.chip small{display:block; font-size:13px; font-weight:400; color:var(--ink-soft); margin-top:1px;}
+.chip-fa{top:13%; left:-1%; background:var(--peach);}
+.chip-bg{right:-2%; bottom:33%; background:var(--sky); rotate:2.2deg;}
+.chip-root{left:3%; bottom:1%; background:var(--lav); rotate:-1.5deg;}
+.hero-art.show-tags .chip{opacity:1; scale:1; translate:0 0;}
+.art-toggle{
+  display:block; margin:4px auto 0; font:inherit; font-size:15px; font-weight:700; color:var(--ink);
+  background:var(--butter); border:2.2px solid var(--ink); border-radius:999px; padding:4px 16px;
+  box-shadow:2px 3px 0 rgba(74,63,53,.2); cursor:pointer; rotate:1deg;
+}
+.art-toggle:hover{background:var(--peach);}
+
+/* =========================================================
+   4. Q1 hypothesis & isostatic anomaly
+   ========================================================= */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+.show-reasons{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px;}
+.show-reason{
+  display:flex; align-items:flex-start; gap:10px; padding:11px 16px; font-size:15.5px; line-height:1.65;
+  background:var(--card); border:2.4px dashed rgba(74,63,53,.42); border-radius:16px 50px 16px 50px / 50px 16px 50px 16px;
+  color:var(--ink-soft);
+}
+.show-reason .sn{
+  flex:0 0 auto; width:30px; height:30px; margin-top:1px; display:grid; place-items:center;
+  font-family:'Caveat',cursive; font-size:1.35rem; font-weight:700; color:var(--ink);
+  background:var(--butter); border:2px solid var(--ink); border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;
+}
+.show-reason b{color:var(--ink);}
+.show-title{margin:22px 0 0; font-size:1.15rem; font-weight:700;}
+.hypo-card{padding:24px 24px 20px;}
+.hypo-card .icon{font-size:34px; line-height:1; display:inline-block; margin-bottom:6px; rotate:-4deg;}
+.hypo-card p{margin:0; font-size:16.5px; color:var(--ink-soft);}
+.hypo-card p b{color:var(--ink);}
+.q1-note{margin:24px 0 18px; rotate:.5deg;}
+.q1-note p{margin:0;}
+.iso-card{margin-top:22px; display:grid; grid-template-columns:1.05fr 1fr; gap:24px; align-items:center;}
+.iso-formula{text-align:center; padding:12px 8px;}
+.iso-formula .big-formula{font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:700; margin:0 0 6px; letter-spacing:.02em;}
+.iso-formula p{margin:0; font-size:15.5px; color:var(--ink-soft);}
+.iso-status{display:grid; gap:10px;}
+.status-pill{display:flex; align-items:center; gap:12px; padding:8px 16px; border:2.3px solid var(--ink); border-radius:18px; font-size:16px; line-height:1.5; font-weight:700; box-shadow:2px 3px 0 rgba(74,63,53,.14);}
+.status-pill code{font-family:'Caveat','LXGW WenKai TC',cursive; font-size:1.35em; font-weight:700; white-space:nowrap; min-width:74px; display:inline-block;}
+.status-pill span{font-weight:400; color:var(--ink-soft); font-size:15px;}
+.st-ok{background:var(--mint);} .st-over{background:var(--sky);} .st-under{background:var(--peach);}
+
+/* =========================================================
+   5. Models interactive
+   ========================================================= */
+.model-card{padding:24px 26px 22px;}
+.model-top{display:flex; flex-wrap:wrap; gap:16px 22px; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.slider-inline{display:flex; align-items:center; gap:12px; flex:1 1 280px; justify-content:flex-end;}
+.slider-inline label{font-weight:700; white-space:nowrap;}
+.slider-inline output{font-family:'Caveat','LXGW WenKai TC',cursive; font-size:1.45rem; font-weight:700; min-width:82px; text-align:right;}
+input[type=range]{
+  -webkit-appearance:none; appearance:none; height:14px; border-radius:999px; outline:none;
+  background:linear-gradient(90deg,var(--peach),var(--butter),var(--mint));
+  border:2.2px solid var(--ink); box-shadow:inset 0 2px 0 rgba(74,63,53,.08); cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;
+  background:var(--card); border:2.6px solid var(--ink); box-shadow:2px 2px 0 rgba(74,63,53,.28); cursor:grab;
+}
+input[type=range]::-webkit-slider-thumb:active{cursor:grabbing; background:var(--butter);}
+input[type=range]::-moz-range-thumb{
+  width:22px; height:22px; border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;
+  background:var(--card); border:2.6px solid var(--ink); box-shadow:2px 2px 0 rgba(74,63,53,.28); cursor:grab;
+}
+.slider-inline input[type=range]{flex:1 1 150px; max-width:240px;}
+.model-stage{margin-top:4px;}
+.model-canvas{display:grid; grid-template-columns:1.25fr .75fr; gap:20px; align-items:center; animation:popIn .35s ease;}
+@keyframes popIn{from{opacity:0; scale:.97;} to{opacity:1; scale:1;}}
+.model-canvas svg{width:100%; height:auto; display:block; border-radius:18px; background:#FBF7EC; border:2px dashed rgba(74,63,53,.25);}
+.model-note{font-size:16px; color:var(--ink-soft); background:var(--paper-2); border:2.2px dashed rgba(74,63,53,.35); border-radius:16px; padding:16px 18px;}
+.model-note b{color:var(--ink); display:inline-block; margin-bottom:4px;}
+.model-readout{
+  margin-top:16px; padding:12px 18px; font-size:16.5px; background:var(--mint); border:2.4px solid var(--ink);
+  border-radius:16px 60px 18px 60px / 60px 18px 60px 16px; box-shadow:3px 4px 0 rgba(74,63,53,.14);
+}
+.model-readout em{font-style:normal; font-weight:700; background:linear-gradient(180deg,transparent 55%, var(--butter) 55%, var(--butter) 94%, transparent 94%); padding:0 4px;}
+.svg-label{font-family:'LXGW WenKai TC','DFKai-SB','Microsoft JhengHei',sans-serif; font-size:15px; fill:#4A3F35;}
+.svg-label.small{font-size:13px; fill:#7C6C5C;}
+.table-wrap{margin-top:22px; padding:10px 20px 14px; overflow-x:auto;}
+.compare{width:100%; border-collapse:collapse; font-size:16px; min-width:560px;}
+.compare th,.compare td{padding:11px 14px; text-align:left; vertical-align:top; border-bottom:2px dashed rgba(74,63,53,.2);}
+.compare tr:last-child td{border-bottom:none;}
+.compare th{font-weight:700; font-size:15.5px; color:var(--ink);}
+.compare th:first-child{width:130px; color:var(--ink-soft);}
+.compare thead th{background:var(--butter); border-bottom:2.4px solid var(--ink); border-radius:10px 10px 0 0;}
+.compare thead th:nth-child(2){background:var(--peach);} .compare thead th:nth-child(3){background:var(--sky);}
+
+/* =========================================================
+   6. Taiwan section
+   ========================================================= */
+.verdict{display:flex; flex-wrap:wrap; align-items:center; gap:20px 30px; justify-content:space-between; padding:26px 32px; margin-bottom:24px; background:linear-gradient(135deg, #FFFDF8 55%, #FFF3E6);}
+.verdict-text{flex:1 1 420px;}
+.verdict-small{margin:0; font-size:15px; font-weight:700; letter-spacing:.14em; color:var(--peach-d);}
+.verdict h3{font-size:clamp(1.5rem, 3vw, 2.05rem); margin:2px 0 8px;}
+.verdict p{margin:0;}
+.verdict-text > p:last-child{margin:0; font-size:17px;}
+.stamp{
+  flex:0 0 auto; padding:12px 20px; text-align:center; font-family:'Caveat','LXGW WenKai TC',cursive;
+  font-size:1.55rem; font-weight:700; line-height:1.05; letter-spacing:.06em; color:#C6533F;
+  border:3.5px double #C6533F; border-radius:14px; rotate:5deg; background:rgba(255,201,188,.28);
+  box-shadow:inset 0 0 0 2px rgba(198,83,63,.15);
+}
+.stamp small{display:block; font-family:'LXGW WenKai TC',sans-serif; font-size:15px; letter-spacing:.2em; margin-top:5px;}
+.taiwan-card{padding:24px 26px;}
+.tw-layout{display:grid; grid-template-columns:.92fr 1.08fr; gap:22px 28px; align-items:center;}
+.tw-svg{display:block; width:100%; height:auto; max-height:520px;}
+.tw-layer, .callouts-fa, .callouts-bg{transition:opacity .5s ease;}
+#taiwanCard[data-mode="fa"] .layer-bg, #taiwanCard[data-mode="fa"] .callouts-bg{opacity:0;}
+#taiwanCard[data-mode="bg"] .layer-fa, #taiwanCard[data-mode="bg"] .callouts-fa{opacity:0;}
+.callouts-fa text, .callouts-bg text{font-family:'LXGW WenKai TC','DFKai-SB','Microsoft JhengHei',sans-serif;}
+.tw-info-fa, .tw-info-bg{animation:fadeUp .35s ease;}
+@keyframes fadeUp{from{opacity:0; translate:0 8px;} to{opacity:1; translate:0 0;}}
+#taiwanCard[data-mode="fa"] .tw-info-bg, #taiwanCard[data-mode="bg"] .tw-info-fa{display:none;}
+.tw-info h3{font-size:1.3rem; margin:12px 0 8px;}
+.tw-info p{margin:0 0 12px; font-size:16.5px; color:var(--ink-soft);}
+.tw-info p b{color:var(--ink);}
+.tw-legend{display:grid; gap:8px; margin:12px 0;}
+.legend-row{display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.55;}
+.swatch{flex:0 0 auto; width:26px; height:20px; margin-top:3px; border:2.2px solid var(--ink); border-radius:8px 14px 8px 14px / 14px 8px 14px 8px;}
+.sw-coral{background:linear-gradient(135deg,#FF9F8A,#FFD27D);} .sw-blue{background:#9CC0E8;} .sw-sky{background:#DCEEF8;}
+.sw-deepblue{background:linear-gradient(135deg,#4F79B8,#7FA8DE);} .sw-red{background:#F58B7A;} .sw-palegreen{background:#ECF3DD;}
+.tw-source{font-size:13.5px; color:var(--ink-soft); border-top:2px dashed rgba(74,63,53,.2); padding-top:9px; margin:0;}
+.evidence-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:22px;}
+.evidence-card{padding:22px 24px 18px;}
+.evidence-card .ev-top{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+.evidence-card .ev-ico{font-size:25px; line-height:1;}
+.evidence-card h4{font-size:16.5px; color:var(--ink-soft); font-weight:700; margin:0;}
+.evidence-card .ev-data{font-size:1.15rem; font-weight:700; margin:0 0 6px;}
+.evidence-card .ev-data em{font-style:normal; background:linear-gradient(180deg,transparent 55%, var(--ev,var(--butter)) 55%, var(--ev,var(--butter)) 94%, transparent 94%); padding:0 4px;}
+.evidence-card p{margin:0 0 8px; font-size:16.5px; color:var(--ink-soft);}
+.evidence-card .ev-src{font-size:13px; color:var(--ink-soft); margin:0;}
+.no-contradiction{margin-top:22px; display:grid; grid-template-columns:1.1fr .9fr; gap:22px 28px; align-items:center;}
+.no-contradiction h3{margin-bottom:8px;}
+.no-contradiction p{font-size:16.5px; color:var(--ink-soft); margin:0 0 10px;}
+.no-contradiction p b{color:var(--ink);}
+.mini-calc{border:2.3px solid var(--ink); border-radius:18px 60px 18px 60px / 60px 18px 60px 18px; background:var(--paper-2); padding:14px 18px; font-size:16px; line-height:1.75;}
+.mini-calc .mc-row{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:2px dashed rgba(74,63,53,.18);}
+.mini-calc .mc-row:last-child{border-bottom:none; font-weight:700; font-size:17px;}
+.mini-calc .mc-row span:last-child{white-space:nowrap;}
+.cross-card{margin-top:22px; padding:22px 26px 18px;}
+.cross-svg{display:block; width:100%; height:auto; margin-top:6px;}
+.cross-svg text{font-family:'LXGW WenKai TC','DFKai-SB','Microsoft JhengHei',sans-serif;}
+
+/* =========================================================
+   7. Q2 steps
+   ========================================================= */
+.why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.why-card{padding:20px 22px 18px;}
+.why-card .why-tag{display:inline-block; font-size:14px; font-weight:700; padding:1px 12px; border:2px solid var(--ink); border-radius:999px; background:var(--tag,var(--sky)); margin-bottom:6px;}
+.why-card p{margin:0; font-size:16px; color:var(--ink-soft);}
+.why-card p b{color:var(--ink);}
+.steps-card{margin-top:22px; padding:24px 26px 22px;}
+.steps-chain{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:14px 0 16px;}
+.step{
+  flex:1 1 150px; display:flex; gap:10px; align-items:flex-start; padding:10px 14px; font-size:15.5px; line-height:1.5;
+  background:var(--paper-2); border:2.3px solid var(--ink); border-radius:16px; box-shadow:2px 3px 0 rgba(74,63,53,.13);
+  opacity:.42; transition:opacity .3s ease, background .3s ease, translate .3s ease;
+}
+.step .n{flex:0 0 auto; width:27px; height:27px; display:grid; place-items:center; font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700; border:2px solid var(--ink); border-radius:50%; background:var(--card); margin-top:3px;}
+.step b{display:block; font-size:15.5px;}
+.step small{display:block; font-size:13px; color:var(--ink-soft); line-height:1.45; margin-top:2px;}
+.step.on{opacity:1; background:var(--card); translate:0 -3px; box-shadow:3px 5px 0 rgba(74,63,53,.2);}
+.step.on .n{background:var(--st,var(--mint));}
+.step.now{background:var(--st,var(--mint));}
+.steps-readout{display:grid; grid-template-columns:1.05fr .95fr; gap:16px 22px; align-items:start; margin-top:6px;}
+.formula-card{background:var(--paper-2); border:2.3px dashed rgba(74,63,53,.4); border-radius:16px; padding:13px 18px; font-size:16.5px; line-height:1.9;}
+.formula-card .eq{font-size:1.12rem; font-weight:700; display:block; margin-bottom:4px;}
+.formula-card .eq small{font-size:.78rem; font-weight:400; color:var(--ink-soft); margin-left:6px;}
+.steps-explain{font-size:16px; color:var(--ink-soft);}
+.steps-explain b{color:var(--ink);}
+.steps-kicker{font-size:14.5px; font-weight:700; color:var(--ink-soft); margin:0 0 2px;}
+
+/* =========================================================
+   8. Curves
+   ========================================================= */
+.curve-card{padding:24px 26px 22px;}
+.curve-top{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:10px;}
+.curve-legend{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:15px; color:var(--ink-soft);}
+.lg{display:inline-flex; align-items:center; gap:8px;}
+.lg i{display:inline-block; width:34px; height:0; border-top:4px solid var(--coral-d);}
+.lg.fa i{border-top-style:dashed;} .lg.bg i{border-top-color:var(--blue-d);}
+.curve-svg{display:block; width:100%; height:auto;}
+.curve-svg text{font-family:'LXGW WenKai TC','DFKai-SB','Microsoft JhengHei',sans-serif;}
+#curveCard #faCurve, #curveCard #bgCurve{transition:opacity .45s ease;}
+#curveCard[data-mode="fa"] #faCurve{opacity:1;} #curveCard[data-mode="fa"] #bgCurve{opacity:.1;}
+#curveCard[data-mode="bg"] #faCurve{opacity:.1;} #curveCard[data-mode="bg"] #bgCurve{opacity:1;}
+#curveCard .anno-fa, #curveCard .anno-bg{transition:opacity .4s ease;}
+#curveCard[data-mode="fa"] .anno-bg, #curveCard[data-mode="bg"] .anno-fa{opacity:0;}
+.curve-caps{margin-top:8px;}
+.curve-caps .cap{font-size:16.5px; padding:12px 18px; border:2.4px solid var(--ink); border-radius:16px 60px 18px 60px / 60px 18px 60px 16px;}
+.curve-caps .cap-fa{background:var(--peach);} .curve-caps .cap-bg{background:var(--sky);}
+.curve-caps .cap p{margin:0;}
+.curve-caps .cap b{display:inline;}
+
+/* =========================================================
+   9. Use cards
+   ========================================================= */
+.use-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+.use-card{padding:24px 26px 20px;}
+.use-card.fa-use{background:linear-gradient(160deg,#FFFDF8 60%, #FFE9DD);}
+.use-card.bg-use{background:linear-gradient(160deg,#FFFDF8 60%, #DFEFFA);}
+.use-card h3{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.use-card .use-what{font-size:16.5px; color:var(--ink-soft); margin:0 0 10px;}
+.tags{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; padding:0; list-style:none;}
+.tags li{font-size:14px; font-weight:700; background:var(--card); border:2px solid var(--ink); border-radius:999px; padding:1px 12px; box-shadow:1px 2px 0 rgba(74,63,53,.14);}
+.rule-box{font-size:16px; background:var(--card); border:2.3px dashed rgba(74,63,53,.4); border-radius:14px; padding:11px 16px; margin:0;}
+.rule-box b{display:block; margin-bottom:2px;}
+.rule-box ul{margin:0; padding-left:1.15em;}
+.rule-box li{margin:2px 0;}
+.together{margin-top:20px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; font-size:16.5px;}
+.together .arrow{font-family:'Caveat',cursive; font-size:1.5rem; color:var(--ink-soft);}
+.together .tg-item{background:var(--card); border:2.3px solid var(--ink); border-radius:16px; padding:6px 14px; box-shadow:2px 3px 0 rgba(74,63,53,.14);}
+
+/* =========================================================
+   10. Calculator
+   ========================================================= */
+.calc-card{padding:24px 26px 24px;}
+.calc-top{display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; justify-content:space-between; margin-bottom:16px;}
+.presets{display:flex; flex-wrap:wrap; gap:8px;}
+#calcModeSeg{--seg-active:var(--butter);}
+.calc-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:24px 30px; align-items:start;}
+.ctrl{margin-bottom:14px;}
+.ctrl label{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:700; font-size:16.5px; margin-bottom:4px;}
+.ctrl-val{font-family:'Caveat','LXGW WenKai TC',cursive; font-size:1.45rem; font-weight:700; white-space:nowrap;}
+.ctrl input[type=range]{width:100%; display:block;}
+.ctrl .hint{font-size:13.5px; line-height:1.55; color:var(--ink-soft); margin:5px 0 0;}
+.calc-results{background:var(--paper-2); border:2.4px dashed rgba(74,63,53,.35); border-radius:20px; padding:16px 18px 14px;}
+.res-top{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;}
+.mini-res{background:var(--card); border:2.3px solid var(--ink); border-radius:14px; padding:8px 12px 7px; box-shadow:2px 2px 0 rgba(74,63,53,.14);}
+.mini-res span{display:block; font-size:13.5px; line-height:1.4; color:var(--ink-soft); min-height:2.6em;}
+.mini-res b{font-family:'Caveat','LXGW WenKai TC',cursive; font-size:1.55rem; font-weight:700; line-height:1.2;}
+.mini-res small{font-size:12.5px; color:var(--ink-soft); margin-left:3px;}
+.gauge-block{margin-bottom:12px;}
+.gauge-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:16px; font-weight:700; margin-bottom:5px;}
+.gauge-head b{font-family:'Caveat','LXGW WenKai TC',cursive; font-size:1.5rem; white-space:nowrap;}
+.gauge{position:relative; height:26px; background:#EAF0F4; border:2.5px solid var(--ink); border-radius:16px; overflow:hidden;
+  background-image:repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1.5px), rgba(74,63,53,.14) calc(12.5% - 1.5px) 12.5%);}
+.gauge-fill{position:absolute; top:0; bottom:0; left:50%; width:0%; background:var(--coral); transition:width .35s ease, left .35s ease, background .3s ease;}
+.gauge-fill.neg{background:var(--blue);}
+.gauge-zero{position:absolute; left:50%; top:0; bottom:0; width:2.5px; background:var(--ink); transform:translateX(-50%);}
+.gauge-scale{display:flex; justify-content:space-between; font-family:'Caveat','LXGW WenKai TC',cursive; font-size:1.05rem; color:var(--ink-soft); padding:1px 2px 0;}
+.interp{background:var(--butter); border:2.3px solid var(--ink); border-radius:16px 60px 18px 60px / 60px 18px 60px 16px; padding:10px 16px; font-size:15.5px; line-height:1.7; margin:12px 0 10px;}
+.interp p{margin:3px 0;}
+.formula-box{font-size:15px; line-height:1.75;}
+.formula-box summary{font-weight:700; cursor:pointer; color:var(--ink); padding:3px 0;}
+.formula-box summary:hover{color:var(--coral-d);}
+.formula-box p{margin:4px 0;}
+.formula-box b{background:rgba(255,255,255,.7); padding:0 5px; border-radius:5px;}
+.calc-disclaimer{font-size:13.5px; color:var(--ink-soft); margin:12px 4px 0;}
+
+/* =========================================================
+   11. Quiz
+   ========================================================= */
+.quiz-score{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-bottom:18px; font-size:17px; font-weight:700;}
+.quiz-score b{font-family:'Caveat',cursive; font-size:1.7rem; display:inline-block; min-width:1.1em; text-align:center; background:linear-gradient(180deg,transparent 55%, var(--butter) 55%, var(--butter) 94%, transparent 94%);}
+.quiz-score .pill{margin-left:auto;}
+.quiz-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+.quiz-q{padding:22px 24px 18px;}
+.q-num{display:inline-block; font-family:'Caveat',cursive; font-size:1.4rem; font-weight:700; line-height:1; margin:0 0 6px; padding:2px 12px; background:var(--lav); border:2px solid var(--ink); border-radius:999px; rotate:-2deg;}
+.quiz-q h3{font-size:1.08rem; margin-bottom:10px;}
+.opts{display:grid; gap:8px; margin-bottom:8px;}
+.opt{
+  font:inherit; font-size:16px; text-align:left; color:var(--ink); background:var(--paper-2);
+  border:2.3px solid var(--ink); border-radius:14px 50px 14px 50px / 50px 14px 50px 14px; padding:7px 15px;
+  cursor:pointer; transition:.18s; box-shadow:2px 2px 0 rgba(74,63,53,.14);
+}
+.opt:hover:not(:disabled){background:var(--sky); translate:-1px -1px; box-shadow:3px 3px 0 rgba(74,63,53,.2);}
+.opt:disabled{cursor:default;}
+.opt.correct{background:var(--mint); box-shadow:inset 0 0 0 2px var(--mint-d), 2px 2px 0 rgba(74,63,53,.14);}
+.opt.correct::after{content:" ✓"; font-weight:700; color:#3E8568;}
+.opt.wrong{background:var(--peach); text-decoration:line-through; text-decoration-thickness:2px;}
+.opt.wrong::after{content:" ✗"; color:#C6533F; text-decoration:none; display:inline-block;}
+.explain{display:none; margin:6px 0 0; font-size:15px; line-height:1.7; color:var(--ink-soft); background:var(--card); border-left:4px solid var(--lav-d); border-radius:0 12px 12px 0; padding:7px 12px;}
+.quiz-q.answered .explain{display:block;}
+.explain b{color:var(--ink);}
+
+/* =========================================================
+   12. Sources & footer
+   ========================================================= */
+.source-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+.source-card{display:block; text-decoration:none; color:inherit; padding:22px 24px 18px; transition:translate .18s ease, box-shadow .18s ease;}
+a.source-card:hover{translate:-3px -3px; box-shadow:8px 9px 0 rgba(74,63,53,.16); background:#FFF9EC;}
+.src-tag{display:inline-block; font-size:13.5px; font-weight:700; padding:1px 12px; border:2px solid var(--ink); border-radius:999px; background:var(--butter); margin-bottom:6px;}
+.source-card h3{font-size:1.12rem; margin-bottom:4px;}
+.source-card p{margin:0 0 6px; font-size:15.5px; color:var(--ink-soft);}
+.src-link{font-size:14.5px; font-weight:700; color:var(--blue-d); word-break:break-all;}
+.refs-card{margin-top:20px; padding:24px 30px 20px;}
+.refs-card h3{margin-bottom:6px;}
+.refs{margin:0 0 8px; padding-left:1.5em; font-size:15.5px; line-height:1.85; color:var(--ink-soft);}
+.refs li{margin:6px 0;}
+.refs li::marker{font-family:'Caveat',cursive; font-weight:700; color:var(--coral-d); font-size:1.2em;}
+.refs a{word-break:break-all;}
+.disclaimer{font-size:14px; line-height:1.7; color:var(--ink-soft); border-top:2px dashed rgba(74,63,53,.22); padding-top:10px; margin:8px 0 0;}
+.footer{padding:38px 0 46px; text-align:center; font-size:15px; color:var(--ink-soft);}
+.footer .heart{font-family:'Caveat',cursive; font-size:1.4rem; color:var(--coral-d);}
+.footer p{margin:4px 0;}
+
+/* =========================================================
+   13. Responsive
+   ========================================================= */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr; gap:6px; padding-top:18px;}
+  .hero-copy{text-align:left;}
+  .hero-art{max-width:520px; margin:0 auto; width:100%;}
+  .iso-card, .tw-layout, .no-contradiction, .steps-readout, .calc-grid{grid-template-columns:1fr;}
+  .model-canvas{grid-template-columns:1fr;}
+  .model-note{margin-top:0;}
+  .tw-svg{max-height:460px;}
+  .brand span.brand-long{display:none;}
+}
+@media (max-width:780px){
+  body{font-size:17px;}
+  .nav{padding:6px 10px 6px 14px; gap:8px;}
+  .brand{font-size:15.5px;}
+  .nav-links a{font-size:14.5px; padding:3px 10px;}
+  .grid-3, .grid-2, .evidence-grid, .why-grid, .use-grid, .quiz-grid, .source-grid, .show-reasons{grid-template-columns:1fr;}
+  .card, .calc-card, .taiwan-card, .steps-card, .curve-card{padding:20px 18px 18px;}
+  .section{padding:48px 0 6px;}
+  .verdict{padding:20px 20px;}
+  .stamp{font-size:1.3rem; padding:9px 15px;}
+  .res-top{grid-template-columns:1fr 1fr;}
+  .res-top .mini-res:first-child{grid-column:1 / -1;}
+  .slider-inline{justify-content:flex-start;}
+  .chip{max-width:170px; font-size:14.5px; padding:6px 11px 7px;}
+  .chip small{font-size:12px;}
+  .chip-fa{left:0; top:8%;}
+  .chip-bg{right:0; bottom:31%;}
+  .chip-root{left:0; bottom:2%;}
+}
+@media (max-width:420px){
+  .hero-cta .btn{width:100%;}
+  .seg button{padding:5px 12px; font-size:15px;}
+  .btn{font-size:16px; padding:9px 16px;}
+  .chip{max-width:150px;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *, *::before, *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  .reveal{opacity:1; translate:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- shared doodle definitions -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="squig" d="M2 8 C 25 2, 45 12, 70 6 S 120 2, 145 7 S 195 10, 218 4"/>
+    <path id="squigShort" d="M2 8 C 25 2, 45 12, 70 6 S 120 2, 145 7"/>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="topbar">
+  <nav class="nav" aria-label="頁面導覽">
+    <a class="brand" href="#top">🌏 重力小筆記<span class="brand-long">｜地物作業 8</span></a>
+    <div class="nav-links">
+      <a href="#q1">Q1 均衡</a>
+      <a href="#models">模型</a>
+      <a href="#taiwan">台灣</a>
+      <a href="#q2">Q2 異常</a>
+      <a href="#curves">看圖</a>
+      <a href="#calculator">小算盤</a>
+      <a href="#quiz">小測驗</a>
+      <a href="#sources">資料來源</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<header class="hero wrap" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">🌱 地球物理・作業 8 閱讀筆記</p>
+    <h1>重力探勘，<br><span class="hl hl-peach">其實可以很可愛！</span></h1>
+    <p class="hero-sub">兩題一次搞懂：<b>大地均衡</b> × <b>自由空間異常</b> × <b>布蓋異常</b>。用畫的、拉一拉、點一點，把課本裡的公式變成看得懂的圖。</p>
+    <div class="hero-cta">
+      <a class="btn btn-mint" href="#q1">先看 Q1：大地均衡 →</a>
+      <a class="btn btn-sky" href="#calculator">直接玩重力小算盤 🧮</a>
+    </div>
+    <p class="hero-note">✏️ 手繪示意圖，非精確比例；觀測數值皆為講義圖件之約略讀值。</p>
+  </div>
+
+  <div class="hero-art" id="heroArt">
+    <svg class="hero-svg" id="heroSvg" viewBox="0 0 460 420" role="img" aria-label="手繪地球示意圖：山脈、山根與重力異常提示">
+      <!-- sun -->
+      <g class="float-slow" stroke="#4a3f35" stroke-width="3" stroke-linecap="round">
+        <line x1="394" y1="16" x2="394" y2="6"/>
+        <line x1="394" y1="104" x2="394" y2="114"/>
+        <line x1="338" y1="60" x2="328" y2="60"/>
+        <line x1="450" y1="60" x2="460" y2="60"/>
+        <line x1="377" y1="43" x2="369" y2="35"/>
+        <line x1="411" y1="43" x2="419" y2="35"/>
+        <line x1="377" y1="77" x2="369" y2="85"/>
+        <line x1="411" y1="77" x2="419" y2="85"/>
+      </g>
+      <circle cx="394" cy="60" r="25" fill="#FFE9A8" stroke="#4a3f35" stroke-width="3"/>
+      <!-- cloud -->
+      <g class="float-slower" fill="#FFFDF8" stroke="#4a3f35" stroke-width="3" stroke-linejoin="round">
+        <path d="M46 88 q 8 -22 32 -16 q 12 -22 38 -8 q 22 -4 26 18 q 18 2 12 18 q -4 8 -18 8 l -86 0 q -18 -4 -4 -20 z"/>
+      </g>
+      <!-- earth -->
+      <circle cx="230" cy="560" r="350" fill="#DCEFE2" stroke="#4a3f35" stroke-width="3.5"/>
+      <!-- little stones/texture -->
+      <g fill="none" stroke="#9CC4AF" stroke-width="2.6" stroke-linecap="round">
+        <path d="M90 286 q 6 -8 14 0"/><path d="M360 300 q 6 -8 14 0"/><path d="M120 380 q 6 -8 14 0"/>
+        <path d="M346 372 q 6 -8 14 0"/><path d="M196 408 q 6 -8 14 0"/>
+      </g>
+      <!-- root -->
+      <g class="hero-root">
+        <path d="M162 300 C 184 344, 208 376, 232 386 C 256 376, 280 344, 302 300 C 278 318, 254 326, 232 326 C 210 326, 186 318, 162 300 Z" fill="#D9C9F0" stroke="#4a3f35" stroke-width="3" stroke-linejoin="round"/>
+        <text x="232" y="358" text-anchor="middle" font-size="17" font-weight="700" fill="#4a3f35">山根</text>
+        <text x="232" y="378" text-anchor="middle" font-size="12.5" fill="#5f5042">低密度・質量虧損</text>
+      </g>
+      <!-- mountain -->
+      <path d="M104 234 C 150 228, 186 152, 230 96 C 274 152, 312 224, 356 234 Z" fill="#FFD9C3" stroke="#4a3f35" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M209 129 Q 230 92 251 129 L 241 122 L 230 131 L 219 122 Z" fill="#FFFDF8" stroke="#4a3f35" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- height indicator -->
+      <g stroke="#8a7763" stroke-width="2.5" stroke-dasharray="6 6" fill="none" stroke-linecap="round">
+        <line x1="230" y1="96" x2="384" y2="96"/>
+        <line x1="372" y1="232" x2="372" y2="96"/>
+      </g>
+      <g fill="#8a7763">
+        <path d="M372 96 l -6 10 l 12 0 z"/>
+        <path d="M372 232 l -6 -10 l 12 0 z"/>
+      </g>
+      <text x="386" y="172" font-size="24" font-weight="700" fill="#8a7763" font-family="Caveat, cursive">h</text>
+      <!-- grass -->
+      <g stroke="#5FA98C" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M134 222 q 3 -9 0 -16 M142 220 q 4 -9 1 -16 M150 218 q 2 -8 5 -13"/>
+        <path d="M314 216 q 2 -9 7 -15 M322 218 q 0 -9 4 -16 M330 221 q 5 -8 4 -14"/>
+      </g>
+    </svg>
+    <div class="chip chip-fa">自由空間異常 ↑<small>高山上常是正高區</small></div>
+    <div class="chip chip-bg">布蓋異常 ↓<small>山根讓它變負</small></div>
+    <div class="chip chip-root">山根<small>低密度・質量虧損</small></div>
+    <button type="button" class="art-toggle" id="heroToggle" aria-expanded="false" aria-controls="heroArt">👆 點一下山，看提示</button>
+  </div>
+</header>
+
+<!-- =========================================================
+     Q1 — HYPOTHESIS
+     ========================================================= -->
+<section class="section wrap" id="q1">
+  <div class="sec-head reveal">
+    <span class="kicker">Q1 · 大地均衡</span>
+    <h2>地殼真的<span class="hl hl-mint">「浮」</span>在地函上？</h2>
+    <svg class="squiggle sq-mint" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">把山想成放在一塊超濃蜂蜜上的餅乾——山越重，下面就要沉得越深，才能把它撐住。這就是<b>大地均衡（isostasy）</b>的核心。</p>
+  </div>
+
+  <div class="grid-3">
+    <article class="card hypo-card tape reveal" style="--tape:var(--mint);">
+      <span class="icon">🍯</span>
+      <h3>① 漂浮假說</h3>
+      <p>地殼（岩石圈）浮在密度較大、可以緩慢流動的<b>地函</b>上。山不是「黏」在那裡，而是有往下的趨勢。</p>
+    </article>
+    <article class="card hypo-card tape tilt-r reveal" style="--tape:var(--peach);">
+      <span class="icon">⚖️</span>
+      <h3>② 補償假說</h3>
+      <p>地表有地形載荷（山、冰），深處就要有<b>質量虧損</b>（山根或低密度物質）來補。地形越多，補償越大。</p>
+    </article>
+    <article class="card hypo-card tape reveal" style="--tape:var(--sky);">
+      <span class="icon">🧘</span>
+      <h3>③ 平衡假說</h3>
+      <p>補償完成後，在<b>補償深度</b>以下，各垂直柱的壓力相等（流體靜力平衡）。這是一把「量體重」的尺。</p>
+    </article>
+  </div>
+
+  <div class="sticky-note q1-note reveal">
+    <p>💡 <b>小提醒：</b>均衡是大尺度、長時間的平衡。年輕又活躍的台灣，不一定已經「坐穩」——這就是 Q1 要檢查的事！</p>
+  </div>
+
+  <div class="card iso-card reveal">
+    <div class="iso-formula">
+      <p class="big-formula">Δg<sub>I</sub> = Δg<sub>B</sub> − Δg<sub>R</sub></p>
+      <p><b>均衡異常</b> Δg<sub>I</sub>：用觀測布蓋異常（Δg<sub>B</sub>）減去模型算出的山根效應（Δg<sub>R</sub>），看看「還差多少」。</p>
+    </div>
+    <div class="iso-status">
+      <div class="status-pill st-ok"><code>Δg<sub>I</sub> = 0</code> 完全補償 <span>根剛剛好，壓力平衡</span></div>
+      <div class="status-pill st-over"><code>Δg<sub>I</sub> &lt; 0</code> 過度補償 <span>根太大、陷太深</span></div>
+      <div class="status-pill st-under"><code>Δg<sub>I</sub> &gt; 0</code> 補償不足 <span>根太小，還沒撐好</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MODELS — AIRY vs PRATT
+     ========================================================= -->
+<section class="section wrap" id="models">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-peach">小互動 · 兩種模型</span>
+    <h2>Airy vs Pratt：<span class="hl hl-peach">一個長根，一個變輕</span></h2>
+    <svg class="squiggle" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">同樣是「補償」，課本裡有兩個經典模型。切換看看差別，再拉動山高 <b>h</b>，觀察山根或密度怎麼變。</p>
+  </div>
+
+  <div class="card model-card reveal">
+    <div class="model-top">
+      <div class="seg" style="--seg-active:var(--peach);" role="group" aria-label="選擇均衡模型">
+        <button type="button" class="active" data-model="airy" aria-pressed="true">⛰ Airy 模型</button>
+        <button type="button" data-model="pratt" aria-pressed="false">🧁 Pratt 模型</button>
+      </div>
+      <div class="slider-inline">
+        <label for="hSlider">山高 h</label>
+        <input id="hSlider" type="range" min="0" max="3" step="0.1" value="2">
+        <output id="hOut" for="hSlider">2.0 km</output>
+      </div>
+    </div>
+
+    <div class="model-stage">
+      <!-- AIRY -->
+      <div class="model-canvas" id="airyWrap">
+        <svg id="airySvg" viewBox="0 0 520 400" role="img" aria-label="Airy 均衡模型示意圖：山越高，山根越深">
+          <rect x="0" y="0" width="520" height="122" fill="#EAF4FB"/>
+          <rect x="0" y="232" width="520" height="168" fill="#EEF5E3"/>
+          <!-- crust -->
+          <path d="M40 122 Q 130 120 260 122 T 480 122 L 480 232 Q 390 234 260 232 T 40 232 Z" fill="#F7ECD8" stroke="#4a3f35" stroke-width="3" stroke-linejoin="round"/>
+          <!-- sea level -->
+          <line x1="20" y1="122" x2="500" y2="122" stroke="#7FA6C9" stroke-width="2.6" stroke-dasharray="9 7"/>
+          <!-- dynamic root & mountain -->
+          <path id="airyRoot" d="" fill="#E3D7F3" stroke="#4a3f35" stroke-width="3" stroke-linejoin="round"/>
+          <path id="airyMountain" d="" fill="#FFD9C3" stroke="#4a3f35" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- labels -->
+          <text x="24" y="30" class="svg-label" font-weight="700" id="airyHLabel">山高 h = 2.0 km</text>
+          <text x="22" y="113" class="svg-label small">基準面（海平面）</text>
+          <text x="56" y="172" class="svg-label">地殼 ρc = 2.67</text>
+          <text x="56" y="306" class="svg-label">地函 ρm = 3.3</text>
+          <text x="260" y="386" text-anchor="middle" class="svg-label small">＊示意圖，深度與高度未按同一比例</text>
+          <text id="airyRootLabel" x="260" y="310" text-anchor="middle" class="svg-label" font-weight="700" fill="#6B56A0">山根（質量虧損）</text>
+        </svg>
+        <div class="model-note">
+          <b>Airy：山越高，山根越深</b><br>
+          密度固定，靠<u>地殼厚度</u>變化來補償。像冰山，露出一小角，下面藏著一大塊。
+          <div style="margin-top:8px; font-size:15px;">r = ρ<sub>c</sub> h ⁄ (ρ<sub>m</sub> − ρ<sub>c</sub>) ≈ <b>4.24 h</b>（取 ρ<sub>c</sub>=2.67、ρ<sub>m</sub>=3.3）</div>
+        </div>
+      </div>
+
+      <!-- PRATT -->
+      <div class="model-canvas" id="prattWrap" hidden>
+        <svg id="prattSvg" viewBox="0 0 520 400" role="img" aria-label="Pratt 均衡模型示意圖：山越高密度越低">
+          <rect x="0" y="0" width="520" height="122" fill="#EAF4FB"/>
+          <rect x="0" y="350" width="520" height="50" fill="#EEF5E3"/>
+          <!-- columns generated by JS -->
+          <g id="prattCols"></g>
+          <!-- sea level -->
+          <line x1="20" y1="122" x2="500" y2="122" stroke="#7FA6C9" stroke-width="2.6" stroke-dasharray="9 7"/>
+          <!-- compensation depth -->
+          <line x1="24" y1="350" x2="496" y2="350" stroke="#4a3f35" stroke-width="3" stroke-dasharray="10 6"/>
+          <!-- labels -->
+          <text x="24" y="30" class="svg-label" font-weight="700" id="prattHLabel">山高 h = 2.0 km</text>
+          <line x1="352" y1="49" x2="384" y2="49" stroke="#7FA6C9" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <text x="496" y="54" text-anchor="end" class="svg-label small">基準面（海平面）</text>
+          <text x="260" y="378" text-anchor="middle" class="svg-label" font-weight="700">補償深度 D = 30 km（各柱壓力相等）</text>
+          <text x="260" y="396" text-anchor="middle" class="svg-label small">柱中數字為密度（g/cm³）；＊示意圖，未按比例</text>
+        </svg>
+        <div class="model-note">
+          <b>Pratt：越高越輕</b><br>
+          補償深度固定，靠<u>密度</u>變化來補償。像棉花糖和石頭疊成一樣高的柱子，蓬鬆的那根要比較高才等重。
+          <div style="margin-top:8px; font-size:15px;">ρ′ = ρ<sub>c</sub> × D ⁄ (D + h)（D 為補償深度）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="model-readout" id="modelReadout" aria-live="polite"></div>
+  </div>
+
+  <div class="card table-wrap reveal alt-radius" style="border-radius:18px; margin-top:22px;">
+    <table class="compare">
+      <thead>
+        <tr><th>比較項目</th><th>⛰ Airy 模型</th><th>🧁 Pratt 模型</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>補償方式</b></td><td>靠<b>山根厚度</b>（地殼厚度變化）；山越高，根越深</td><td>靠<b>密度變化</b>；山越高，底下那根柱子越輕</td></tr>
+        <tr><td><b>什麼固定</b></td><td>地殼密度 ρ<sub>c</sub>（=2.67 g/cm³）固定</td><td>補償深度 D 固定；底部都在同一深度</td></tr>
+        <tr><td><b>什麼在變</b></td><td>莫荷面深度、山根 r</td><td>各柱密度 ρ′</td></tr>
+        <tr><td><b>公式</b></td><td>r = ρ<sub>c</sub> h ⁄ (ρ<sub>m</sub> − ρ<sub>c</sub>) ≈ 4.24 h</td><td>ρ′ = ρ<sub>c</sub> D ⁄ (D + h)</td></tr>
+        <tr><td><b>記憶口訣</b></td><td>「山高根深」——像冰山</td><td>「山高質輕」——像棉花糖</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="section-foot-note">📎 講義 PDF p.2–4 介紹 Airy 與 Pratt 模型；p.5–8 討論完全補償、過度補償、補償不足與均衡異常。</p>
+</section>
+
+<!-- =========================================================
+     TAIWAN SECTION
+     ========================================================= -->
+<section class="section wrap" id="taiwan">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-peach">Q1 · 台灣篇</span>
+    <h2>那台灣呢？<span class="hl hl-sky">達到均衡了嗎？</span></h2>
+    <svg class="squiggle sq-sky" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">先說結論：台灣<b>還沒有完全（局部）均衡</b>。中央山脈底下有山根，但根不夠大——屬於<b>補償不足</b>。往下看證據！</p>
+  </div>
+
+  <div class="verdict card tilt-l reveal">
+    <div class="verdict-text">
+      <p class="verdict-small">結 論</p>
+      <h3>還沒有「完全均衡」！</h3>
+      <p>中央山脈底下<b>有山根</b>（部分補償），但根不夠大，地形還沒被撐好 → <span class="hl hl-butter"><b>補償不足（undercompensated）</b></span>。</p>
+    </div>
+    <div class="stamp" aria-hidden="true">UNDER<br>COMPENSATED<small>補償不足</small></div>
+  </div>
+
+  <div class="card taiwan-card reveal" id="taiwanCard" data-mode="fa">
+    <div class="tw-layout">
+      <div class="tw-map">
+        <svg class="tw-svg" viewBox="0 0 460 440" role="img" aria-label="台灣重力異常示意圖，可切換自由空間異常與布蓋異常">
+          <defs>
+            <path id="twShape" d="M 172 22 C 205 28, 228 58, 236 96 C 242 126, 236 156, 226 190 C 216 224, 218 262, 204 298 C 192 330, 186 366, 170 396 C 160 414, 148 416, 140 396 C 128 366, 116 336, 106 300 C 96 264, 92 228, 98 192 C 104 156, 118 124, 136 92 C 150 66, 160 30, 172 22 Z"/>
+            <clipPath id="twClip"><use href="#twShape"/></clipPath>
+            <filter id="twBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+
+          <!-- compass -->
+          <g transform="translate(42 58)">
+            <path d="M0 22 L0 -14 M0 -14 L-7 -3 M0 -14 L7 -3" fill="none" stroke="#4a3f35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3f35">N</text>
+          </g>
+
+          <!-- island contents -->
+          <g transform="translate(70 8)">
+            <use href="#twShape" transform="translate(6 7)" fill="rgba(74,63,53,.12)"/>
+            <use href="#twShape" fill="#FBF7EC"/>
+            <g clip-path="url(#twClip)">
+              <!-- free-air layer -->
+              <g class="tw-layer layer-fa">
+                <rect x="80" y="8" width="180" height="424" fill="#DCEBF8"/>
+                <g filter="url(#twBlur)">
+                  <ellipse cx="168" cy="145" rx="42" ry="52" fill="#FFD27D"/>
+                  <ellipse cx="176" cy="270" rx="40" ry="50" fill="#FFD27D"/>
+                  <ellipse cx="165" cy="145" rx="22" ry="30" fill="#FF9F8A"/>
+                  <ellipse cx="180" cy="278" rx="20" ry="27" fill="#FF9F8A"/>
+                </g>
+              </g>
+              <!-- Bouguer layer -->
+              <g class="tw-layer layer-bg">
+                <rect x="80" y="8" width="180" height="424" fill="#ECF3DD"/>
+                <g filter="url(#twBlur)">
+                  <ellipse cx="150" cy="178" rx="40" ry="48" fill="#6F9FD8"/>
+                  <ellipse cx="148" cy="176" rx="21" ry="27" fill="#3F6FB0"/>
+                  <ellipse cx="150" cy="292" rx="17" ry="24" fill="#9CC0E8"/>
+                  <ellipse cx="218" cy="255" rx="12" ry="56" fill="#F58B7A" transform="rotate(6 218 255)"/>
+                </g>
+              </g>
+            </g>
+            <use href="#twShape" fill="none" stroke="#4a3f35" stroke-width="3.5" stroke-linejoin="round"/>
+          </g>
+
+          <!-- callouts: free-air -->
+          <g class="callouts-fa">
+            <g font-size="15" font-weight="700" fill="#4F79B8">
+              <text x="8" y="158">西部平原</text>
+              <text x="8" y="178" font-size="14">0 ～ −100 mGal</text>
+            </g>
+            <path d="M110 190 C 135 196, 160 196, 194 184" fill="none" stroke="#4F79B8" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <circle cx="198" cy="183" r="4" fill="#4F79B8"/>
+
+            <g font-size="15" font-weight="700" fill="#C6533F">
+              <text x="326" y="136" font-size="16">中央山脈</text>
+              <text x="326" y="157" font-size="15">+100 ～ +300</text>
+              <text x="326" y="176" font-size="14">mGal</text>
+            </g>
+            <text x="326" y="201" font-size="13.5" fill="#7C6C5C">高地形上的正高區</text>
+            <text x="326" y="220" font-size="13.5" fill="#7C6C5C">→ 未完全補償</text>
+            <path d="M322 144 C 304 144, 286 148, 266 152" fill="none" stroke="#D96C57" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <circle cx="262" cy="153" r="4" fill="#D96C57"/>
+          </g>
+
+          <!-- callouts: Bouguer -->
+          <g class="callouts-bg">
+            <g font-weight="700" fill="#4F79B8">
+              <text x="8" y="184" font-size="13.5">西中部・中央山脈西側</text>
+              <text x="8" y="205" font-size="15">−50 ～ −100 mGal</text>
+              <text x="8" y="228" font-size="14">低密度山根</text>
+            </g>
+            <text x="8" y="247" font-size="13.5" fill="#7C6C5C">→ 部分補償</text>
+            <path d="M118 222 C 145 214, 170 202, 198 191" fill="none" stroke="#4F79B8" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <circle cx="203" cy="189" r="4" fill="#4F79B8"/>
+
+            <g font-weight="700" fill="#C6533F">
+              <text x="326" y="238" font-size="16">海岸山脈</text>
+              <text x="326" y="259" font-size="15">+50 ～ +100</text>
+              <text x="326" y="277" font-size="14">mGal</text>
+            </g>
+            <text x="326" y="301" font-size="13.5" fill="#7C6C5C">地殼較薄・較鎂鐵質</text>
+            <path d="M322 252 C 314 254, 306 257, 300 260" fill="none" stroke="#D96C57" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+            <circle cx="296" cy="261" r="4" fill="#D96C57"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tw-info">
+        <div class="seg" style="--seg-active:var(--sky);" role="group" aria-label="切換台灣重力異常圖層">
+          <button type="button" class="active" data-tw="fa" aria-pressed="true">自由空間異常</button>
+          <button type="button" data-tw="bg" aria-pressed="false">布蓋異常</button>
+        </div>
+
+        <!-- FA info -->
+        <div class="tw-info-fa">
+          <h3>🟠 自由空間異常：中央山脈紅通通！</h3>
+          <p>中央山脈是<b>大片正高區（+100～+300 mGal）</b>。高海拔地區若已達局部均衡，自由空間異常應接近 0；這裡是正高區，表示地形還沒被完全補償。</p>
+          <div class="tw-legend">
+            <div class="legend-row"><span class="swatch sw-coral"></span><span>橘紅＝正異常：中央山脈 <b>+100～+300 mGal</b></span></div>
+            <div class="legend-row"><span class="swatch sw-sky"></span><span>藍＝相對低值：西部平原約 <b>0～−100 mGal</b></span></div>
+          </div>
+          <p class="tw-source">資料：Yen et al. (1990)，引自講義 PDF p.11（約略讀值；圖為示意）。</p>
+        </div>
+
+        <!-- BG info -->
+        <div class="tw-info-bg">
+          <h3>🔵 布蓋異常：西中部藍、東部紅</h3>
+          <p>中央山脈西側是<b>負異常（−50～−100 mGal）</b>，代表地下有低密度質量虧損＝<b>山根</b>，所以已有部分補償。東部海岸山脈是<b>正異常（+50～+100 mGal）</b>，代表地殼較薄、較鎂鐵質。</p>
+          <div class="tw-legend">
+            <div class="legend-row"><span class="swatch sw-deepblue"></span><span>藍＝負異常：西中部 <b>−50～−100 mGal</b>（山根）</span></div>
+            <div class="legend-row"><span class="swatch sw-red"></span><span>紅＝正異常：海岸山脈 <b>+50～+100 mGal</b></span></div>
+          </div>
+          <p class="tw-source">資料：Yeh and Yen (1992)，引自講義 PDF p.11；Masson et al. (2012) 的海平面布蓋異常也顯示相似格局。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-grid">
+    <article class="card evidence-card tape reveal" style="--tape:var(--peach); --ev:#FFD4BE;">
+      <div class="ev-top"><span class="ev-ico">🎈</span><h4>證據 1：自由空間異常告訴我們「還沒撐好」</h4></div>
+      <p class="ev-data">中央山脈 <em>+100 ～ +300 mGal</em>（正高區）</p>
+      <p>高地形區若已達局部均衡，自由空間異常應接近 0；這裡是強正高區 → <b>未達局部補償</b>。</p>
+      <p class="ev-src">Yen et al. (1990)，講義 p.11</p>
+    </article>
+
+    <article class="card evidence-card tape tilt-r reveal" style="--tape:var(--sky); --ev:#CBE6F7;">
+      <div class="ev-top"><span class="ev-ico">🪨</span><h4>證據 2：布蓋異常告訴我們「有山根」</h4></div>
+      <p class="ev-data">西中部 <em>−50 ～ −100 mGal</em>（負異常）</p>
+      <p>負布蓋異常代表地下有低密度質量虧損 → <b>中央山脈下有山根</b>，所以不是完全沒補償，而是「部分補償」。</p>
+      <p class="ev-src">Yeh and Yen (1992)，講義 p.11</p>
+    </article>
+
+    <article class="card evidence-card tape reveal" style="--tape:var(--mint); --ev:#C9EBDA;">
+      <div class="ev-top"><span class="ev-ico">🗺️</span><h4>證據 3：海平面布蓋異常顯示「西厚東薄」</h4></div>
+      <p class="ev-data">中央山脈西側為負、東南外海與海岸山脈為正（可達 <em>+200 mGal</em>）</p>
+      <p>西側有較厚、較輕的地殼（山根）；東部與外海地殼較薄、密度較高。島弧—造山帶的板塊構造格局清楚可見。</p>
+      <p class="ev-src">Masson et al. (2012)，Tectonophysics 578，講義 p.9–12</p>
+    </article>
+
+    <article class="card evidence-card tape tilt-r reveal" style="--tape:var(--lav); --ev:#E0D2F4;">
+      <div class="ev-top"><span class="ev-ico">🏃</span><h4>證據 4：板塊還在撞，根本還沒時間坐穩</h4></div>
+      <p class="ev-data">聚合速率約 <em>8.2 cm/yr</em></p>
+      <p>台灣年輕、地震頻繁、抬升快速，造山運動仍在進行。地殼還在回應最新載荷，所以還沒達成完全均衡——「正在補償中」。</p>
+      <p class="ev-src">Masson et al. (2012)，講義 p.9–12；Yen et al. (1990)</p>
+    </article>
+  </div>
+
+  <div class="card no-contradiction alt-radius reveal">
+    <div>
+      <h3>🧩 有山根，為什麼自由空間還是正的？</h3>
+      <p>一點也不矛盾！關鍵是<strong>兩種異常的定義差了一個「布蓋平板校正」</strong>：</p>
+      <p style="font-size:1.18rem; margin-bottom:10px;"><span class="hl hl-butter"><b>Δg<sub>fa</sub> = Δg<sub>B</sub> + BC</b></span>，陸地 <b>BC = 0.0419 ρ h ≈ 0.1119 h</b>（mGal，h 用 m，ρ=2.67）</p>
+      <p>換句話說，自由空間異常是布蓋異常再加上「被剷平的那座山」的平板效應。</p>
+    </div>
+    <div class="mini-calc" aria-label="以中央山脈 3 公里高為例的數值示意">
+      <div class="mc-row"><span>山高 h</span><span>3,000 m</span></div>
+      <div class="mc-row"><span>平板效應 BC = 0.1119 h</span><span>+336 mGal</span></div>
+      <div class="mc-row"><span>觀測布蓋異常 Δg<sub>B</sub></span><span>約 −100 mGal</span></div>
+      <div class="mc-row"><span>自由空間異常 Δg<sub>fa</sub> = Δg<sub>B</sub> + BC</span><span style="color:#C6533F;">≈ +236 mGal</span></div>
+      <div style="font-size:14px; color:var(--ink-soft); line-height:1.6; margin-top:6px;">完全補償需要 Δg<sub>B</sub> ≈ −336 mGal，但實際只有約 −100 mGal → 山根不夠大，<b>補償不足</b>。而 +236 mGal 正好落在觀測的 +100～+300 mGal 範圍內！</div>
+    </div>
+  </div>
+
+  <div class="card cross-card alt-radius reveal" style="margin-top:22px;">
+    <h3>✏️ 剖面速寫：西邊厚、東邊薄</h3>
+    <p class="small" style="margin:0 0 6px;">由西向東切一刀：中央山脈下方地殼明顯變厚（山根），過了縱谷、海岸山脈之後變薄。</p>
+    <svg class="cross-svg" viewBox="0 0 700 250" role="img" aria-label="台灣地殼剖面示意圖：中央山脈下有地殼山根，東側地殼較薄">
+      <!-- crust base -->
+      <rect x="0" y="0" width="700" height="250" fill="#FFF8EA"/>
+      <!-- sky -->
+      <rect x="0" y="0" width="700" height="100" fill="#EAF4FB"/>
+      <!-- land -->
+      <path d="M 30 100 L 70 98 C 110 96, 130 92, 160 82 C 190 72, 200 68, 220 55 C 250 36, 280 30, 310 26 C 335 23, 360 30, 385 50 C 405 66, 420 84, 445 90 C 455 92, 462 95, 470 96 C 480 88, 495 78, 515 70 C 535 62, 550 66, 565 78 C 578 88, 590 96, 605 99 L 605 100 L 30 100 Z" fill="#DCEBCB" stroke="#4a3f35" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- mantle -->
+      <path d="M 0 182 C 60 180, 120 174, 180 170 C 230 166, 270 178, 310 192 C 340 202, 370 201, 400 188 C 430 174, 455 162, 480 152 C 520 136, 560 124, 610 120 C 650 118, 680 120, 700 120 L 700 250 L 0 250 Z" fill="#F3E8D2"/>
+      <!-- root highlight -->
+      <path d="M 220 167 C 270 170, 300 186, 330 195 C 360 203, 395 196, 430 175 C 445 166, 458 158, 470 154 L 220 167 Z" fill="#DDD0F2" opacity=".9"/>
+      <!-- moho line -->
+      <path d="M 0 182 C 60 180, 120 174, 180 170 C 230 166, 270 178, 310 192 C 340 202, 370 201, 400 188 C 430 174, 455 162, 480 152 C 520 136, 560 124, 610 120 C 650 118, 680 120, 700 120" fill="none" stroke="#4a3f35" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- sea level -->
+      <line x1="0" y1="100" x2="700" y2="100" stroke="#7FA6C9" stroke-width="2.2" stroke-dasharray="8 7"/>
+      <!-- labels -->
+      <text x="62" y="91" font-size="13.5" fill="#5f5042">海岸平原</text>
+      <text x="176" y="62" font-size="13.5" fill="#5f5042">西部麓山帶</text>
+      <text x="310" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3f35">中央山脈</text>
+      <text x="470" y="88" text-anchor="middle" font-size="13" fill="#5f5042">縱谷</text>
+      <text x="538" y="50" text-anchor="middle" font-size="13.5" fill="#5f5042">海岸山脈</text>
+      <text x="694" y="86" text-anchor="end" font-size="13" font-weight="700" fill="#4F79B8">← 菲律賓海板塊</text>
+      <text x="352" y="181" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5B468F">山根（厚地殼・低密度）</text>
+      <text x="58" y="206" font-size="13.5" fill="#5f5042">莫荷面</text>
+      <path d="M98 199 L 138 180" stroke="#8a7b6b" stroke-width="2" stroke-linecap="round"/>
+      <text x="16" y="238" font-size="13" fill="#8a7b6b">西 ←</text>
+      <text x="650" y="238" font-size="13" fill="#8a7b6b">→ 東</text>
+      <text x="520" y="202" font-size="12.5" fill="#8a7b6b">＊示意圖，非精確比例</text>
+    </svg>
+  </div>
+  <p class="section-foot-note">📎 講義 PDF p.5–8（均衡補償與均衡異常）、p.9–12（Masson et al., 2012 台灣布蓋異常圖與剖面）、p.11（Yen et al., 1990；Yeh and Yen, 1992）。</p>
+</section>
+
+<!-- =========================================================
+     Q2 — WHY CORRECT & STEPS
+     ========================================================= -->
+<section class="section wrap" id="q2">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-sky">Q2 · 重力異常</span>
+    <h2>自由空間 vs 布蓋：<span class="hl hl-sky">到底差在哪？</span></h2>
+    <svg class="squiggle sq-sky" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">觀測到的重力，混進了「緯度、高度、地形岩石」的影響。校正，就是把它們一層一層剝開，露出<strong>地下密度</strong>的祕密。</p>
+  </div>
+
+  <div class="why-grid">
+    <article class="card why-card reveal" style="--tag:var(--sky);">
+      <span class="why-tag">雜訊 1</span>
+      <h3>🌍 緯度</h3>
+      <p>地球自轉造成赤道重力小、兩極重力大（相差約 5,200 mGal）。→ 用<b>正常重力 g<sub>t</sub></b> 扣掉緯度效應。</p>
+    </article>
+    <article class="card why-card tape reveal" style="--tape:var(--peach); --tag:var(--peach);">
+      <span class="why-tag">雜訊 2</span>
+      <h3>⛰ 高度</h3>
+      <p>離地心越遠，重力越小（每上升 1 m 少約 0.3086 mGal）。→ 用<b>自由空間校正 FAC = 0.3086h</b> 把測站「拉回」基準面。</p>
+    </article>
+    <article class="card why-card reveal" style="--tag:var(--mint);">
+      <span class="why-tag">雜訊 3</span>
+      <h3>🪨 地形的岩石</h3>
+      <p>腳下的岩石平板也在吸引儀器，讓 g 偏大（每 m 約 0.1119 mGal）。→ 用<b>布蓋平板校正 BC = 0.0419ρh</b> 扣掉它。</p>
+    </article>
+  </div>
+
+  <div class="steps-card card reveal">
+    <div class="curve-top" style="margin-bottom:2px;">
+      <div>
+        <p class="steps-kicker">點一下，看哪些校正被「打開」</p>
+        <h3 style="margin:0;">🧭 校正步驟小劇場</h3>
+      </div>
+      <div class="seg" id="stepSeg" style="--seg-active:var(--sky);" role="group" aria-label="選擇重力異常種類">
+        <button type="button" class="active" data-step-mode="fa" aria-pressed="true">自由空間異常</button>
+        <button type="button" data-step-mode="bg" aria-pressed="false">布蓋異常</button>
+        <button type="button" data-step-mode="complete" aria-pressed="false">完全布蓋異常</button>
+      </div>
+    </div>
+
+    <div class="steps-chain" id="stepsChain">
+      <div class="step on" data-step="1" style="--st:var(--butter);">
+        <span class="n">1</span>
+        <div><b>觀測重力 g<sub>obs</sub></b><small>在測站直接量到的 g</small></div>
+      </div>
+      <div class="step on" data-step="2" style="--st:var(--sky);">
+        <span class="n">2</span>
+        <div><b>緯度校正 − g<sub>t</sub></b><small>減去正常重力（1967 公式）</small></div>
+      </div>
+      <div class="step on" data-step="3" style="--st:var(--peach);">
+        <span class="n">3</span>
+        <div><b>自由空間校正 ＋FAC</b><small>＋0.3086 h，把測站拉回基準面</small></div>
+      </div>
+      <div class="step" data-step="4" style="--st:var(--mint);">
+        <span class="n">4</span>
+        <div><b>布蓋平板校正 − BC</b><small>−0.0419ρh（ρ=2.67 時 −0.1119h）</small></div>
+      </div>
+      <div class="step" data-step="5" style="--st:var(--lav);">
+        <span class="n">5</span>
+        <div><b>地形校正 ＋TC</b><small>加回周邊山峰／山谷的效應</small></div>
+      </div>
+    </div>
+
+    <div class="steps-readout">
+      <div class="formula-card" id="stepFormula" aria-live="polite"></div>
+      <div class="steps-explain" id="stepExplain" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="section-foot-note">📎 講義 PDF p.14：式 (2.79) 自由空間異常、式 (2.78) 布蓋異常、Fig 2.37；p.15 大陸與海洋的差異；p.20–21 中文說明。</p>
+</section>
+
+<!-- =========================================================
+     CURVES — ONE PICTURE
+     ========================================================= -->
+<section class="section wrap" id="curves">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-butter">小互動 · 一張圖看懂</span>
+    <h2>把山「剷平」之後，<span class="hl hl-butter">異常變成什麼樣？</span></h2>
+    <svg class="squiggle sq-butter" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">下圖是講義 Fig 2.37 的概念版：同一個山脈剖面，上方是地形，下方是兩種重力異常。切換看看曲線的差別！</p>
+  </div>
+
+  <div class="card curve-card reveal" id="curveCard" data-mode="fa">
+    <div class="curve-top">
+      <div class="seg" style="--seg-active:var(--peach);" role="group" aria-label="選擇要強調的重力異常曲線">
+        <button type="button" class="active" data-curve="fa" aria-pressed="true">虛線：自由空間異常</button>
+        <button type="button" data-curve="bg" aria-pressed="false">實線：布蓋異常</button>
+      </div>
+      <div class="curve-legend" aria-hidden="true">
+        <span class="lg fa"><i></i>自由空間異常</span>
+        <span class="lg bg"><i></i>布蓋異常</span>
+      </div>
+    </div>
+
+    <svg class="curve-svg" id="curveSvg" viewBox="0 0 680 430" role="img" aria-label="地形剖面與重力異常曲線示意圖：自由空間異常跟著地形起伏，布蓋異常平緩並在山根上方呈現低值">
+      <!-- terrain panel -->
+      <rect x="58" y="34" width="566" height="118" rx="18" fill="#F1F7FA"/>
+      <path id="terrainFill" d="" fill="#DDEBCB"/>
+      <path id="terrainLine" d="" fill="none" stroke="#4a3f35" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="58" y1="140" x2="626" y2="140" stroke="#7FA6C9" stroke-width="2.2" stroke-dasharray="8 7"/>
+      <text x="66" y="56" font-size="14" fill="#7C6C5C" font-weight="700">地形剖面（山脈）</text>
+      <!-- anomaly panel -->
+      <rect x="58" y="170" width="566" height="222" rx="18" fill="#FFFDF8" stroke="rgba(74,63,53,.14)" stroke-width="2"/>
+      <line x1="70" y1="272" x2="620" y2="272" stroke="#B8A996" stroke-width="2" stroke-dasharray="5 6"/>
+      <text x="64" y="263" font-size="13" fill="#8A7B6B">0</text>
+      <text x="66" y="200" font-size="16" fill="#8A7B6B" font-weight="700">＋</text>
+      <text x="66" y="378" font-size="16" fill="#8A7B6B" font-weight="700">－</text>
+      <text x="72" y="188" font-size="13" fill="#8A7B6B">重力異常（示意）</text>
+      <!-- curves -->
+      <path id="faCurve" d="" fill="none" stroke="#E07A5F" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="11 9"/>
+      <path id="bgCurve" d="" fill="none" stroke="#4F79B8" stroke-width="4.6" stroke-linecap="round"/>
+      <!-- annotations -->
+      <g class="anno-fa">
+        <text x="396" y="196" font-size="14.5" font-weight="700" fill="#C6533F">虛線跟著地形起伏！</text>
+        <path d="M398 204 C 386 205, 374 205, 362 204" fill="none" stroke="#D96C57" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="359" cy="204" r="3.5" fill="#D96C57"/>
+      </g>
+      <g class="anno-bg">
+        <text x="452" y="200" font-size="14.5" font-weight="700" fill="#4F79B8">布蓋異常變得平滑，</text>
+        <text x="452" y="220" font-size="14.5" font-weight="700" fill="#4F79B8">中央出現低值</text>
+        <path d="M508 230 C 498 264, 468 300, 434 322" fill="none" stroke="#4F79B8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <path d="M431 325 l 12 -4 l -8 -8 z" fill="#4F79B8"/>
+        <circle cx="430" cy="325" r="3.5" fill="#4F79B8"/>
+      </g>
+      <text x="600" y="408" text-anchor="end" font-size="12.5" fill="#8A7B6B">距離 →</text>
+    </svg>
+
+    <div class="curve-caps">
+      <div class="cap cap-fa">
+        <p><b>🟠 自由空間異常：</b>只把測站拉回基準面，沒有扣掉山的質量，所以曲線幾乎複製地形——山越高、異常越大。高山上若看到接近 0，才表示地形已被山根大致補償。</p>
+      </div>
+      <div class="cap cap-bg">
+        <p><b>🔵 布蓋異常：</b>把山的平板效應扣掉後，地形的起伏消失了，剩下平滑的曲線；中央山脈下方的低值，正是低密度山根（質量虧損）所造成的。這才是地下密度構造的訊號。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="show-title reveal">🧐 為什麼要呈現這兩種異常？</h3>
+  <div class="show-reasons reveal">
+    <div class="show-reason"><span class="sn">1</span><div><b>公平比較：</b>把不同測站都化到同一個基準面，才能互相比較。</div></div>
+    <div class="show-reason"><span class="sn">2</span><div><b>看見地下：</b>剝掉緯度、高度、地形後，地下的密度差異才會現形。</div></div>
+    <div class="show-reason"><span class="sn">3</span><div><b>各司其職：</b>自由空間異常看均衡；布蓋異常看地下構造。</div></div>
+  </div>
+
+  <div class="grid-2" style="margin-top:22px;">
+    <article class="card use-card fa-use reveal">
+      <h3>🎈 自由空間異常 <span class="small" style="font-weight:400;">（FA anomaly）</span></h3>
+      <p class="use-what">重點：<b>地形有沒有被補償？</b>它保留了地形載荷的訊號，對高度敏感。</p>
+      <ul class="tags">
+        <li>均衡研究</li><li>地殼厚度</li><li>大地水準面</li><li>海域／衛星重力</li>
+      </ul>
+      <div class="rule-box" style="margin-top:0;"><b>判讀口訣（高海拔區）</b>
+        <ul>
+          <li>FA ≈ 0 → 地形已被山根大致補償（接近均衡）</li>
+          <li>FA &gt; 0 → 高地形未完全補償（補償不足）</li>
+          <li>FA &lt; 0 → 可能過度補償，或位於谷地、盆地</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card use-card bg-use reveal">
+      <h3>🪨 布蓋異常 <span class="small" style="font-weight:400;">（Bouguer anomaly）</span></h3>
+      <p class="use-what">重點：<b>地下密度哪裡不均勻？</b>把地形和區域背景剝掉後，直接反映地下密度差異。</p>
+      <ul class="tags">
+        <li>地下密度構造</li><li>沉積盆地</li><li>鹽丘</li><li>礦體</li><li>山根</li><li>莫荷面</li><li>大陸 vs 海洋</li>
+      </ul>
+      <div class="rule-box" style="margin-top:0;"><b>判讀口訣</b>
+        <ul>
+          <li>正異常 → 質量過剩（高密度岩體、基性侵入岩、礦體；海洋因地函淺埋常為大正值）</li>
+          <li>負異常 → 質量虧損（低密度山根、沉積盆地、鹽丘）</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="together reveal">
+    <span class="tg-item">🎈 自由空間異常：看均衡與地形</span>
+    <span class="arrow">＋</span>
+    <span class="tg-item">🪨 布蓋異常：看地下密度構造</span>
+    <span class="arrow">→</span>
+    <span class="tg-item">🧮 均衡異常 Δg<sub>I</sub> = Δg<sub>B</sub> − Δg<sub>R</sub>：定量檢查補償程度</span>
+  </div>
+  <p class="section-foot-note">📎 講義 PDF p.15–19：大陸—海洋、山脈、大洋脊、山脈震波與密度模型、隱沒帶等實例；p.20–21：自由空間異常與布蓋異常的使用時機。</p>
+</section>
+
+<!-- =========================================================
+     CALCULATOR
+     ========================================================= -->
+<section class="section wrap" id="calculator">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-butter">小互動 · 重力小算盤</span>
+    <h2>拉一拉！<span class="hl hl-butter">重力異常小算盤</span></h2>
+    <svg class="squiggle sq-butter" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">拖動滑桿，即時看 FAC、BC、自由空間異常和布蓋異常怎麼變。試試預設按鈕：「台灣中央山脈」和「已均衡山脈」比較一下！</p>
+  </div>
+
+  <div class="card calc-card reveal">
+    <div class="calc-top">
+      <div class="seg" id="calcModeSeg" role="group" aria-label="選擇陸地或海洋">
+        <button type="button" class="active" data-calc-mode="land" aria-pressed="true">🏔 陸地</button>
+        <button type="button" data-calc-mode="ocean" aria-pressed="false">🌊 海洋</button>
+      </div>
+      <div class="presets" id="presetsLand">
+        <button type="button" class="pill" data-preset="plain">🟢 正常平原</button>
+        <button type="button" class="pill" data-preset="taiwan">🏔 台灣中央山脈</button>
+        <button type="button" class="pill" data-preset="balanced">⚖️ 已均衡山脈</button>
+        <button type="button" class="pill" data-preset="ore">💎 高密度礦體</button>
+      </div>
+      <div class="presets" id="presetsOcean" hidden>
+        <button type="button" class="pill" data-preset="deepocean">🌊 深海平原</button>
+        <button type="button" class="pill" data-preset="ridge">🌋 中洋脊</button>
+        <button type="button" class="pill" data-preset="trench">🕳 海溝</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <!-- controls -->
+      <div class="calc-controls">
+        <div class="ctrl">
+          <label for="latRange">緯度 φ <span class="ctrl-val"><output id="latOut" for="latRange">23.5</output>°</span></label>
+          <input id="latRange" type="range" min="0" max="90" step="0.5" value="23.5">
+          <p class="hint">用來算正常重力 g<sub>t</sub>（1967 國際重力公式）；台灣約在北緯 22–25°，這裡預設 23.5°。</p>
+        </div>
+        <div class="ctrl land-only">
+          <label for="hRange">山高 h <span class="ctrl-val"><output id="hOut2" for="hRange">1,000</output> m</span></label>
+          <input id="hRange" type="range" min="0" max="3000" step="50" value="1000">
+        </div>
+        <div class="ctrl land-only">
+          <label for="rhoRange">地殼密度 ρ <span class="ctrl-val"><output id="rhoOut" for="rhoRange">2.67</output> g/cm³</span></label>
+          <input id="rhoRange" type="range" min="2.0" max="3.0" step="0.01" value="2.67">
+        </div>
+        <div class="ctrl ocean-only" hidden>
+          <label for="depthRange"><span>水深 h<sub>w</sub></span> <span class="ctrl-val"><output id="depthOut" for="depthRange">4,000</output> m</span></label>
+          <input id="depthRange" type="range" min="0" max="8000" step="100" value="4000">
+          <p class="hint">海水密度 1.03、岩石密度 2.67 g/cm³；海水比岩石輕，是質量虧損。</p>
+        </div>
+        <div class="ctrl">
+          <label for="deepRange"><span>深部密度異常 Δg<sub>deep</sub></span> <span class="ctrl-val"><output id="deepOut" for="deepRange">0</output> mGal</span></label>
+          <input id="deepRange" type="range" min="-400" max="400" step="5" value="0">
+          <p class="hint">負值＝低密度體（山根、盆地）；正值＝高密度體（礦體、基性岩、海洋淺埋地函）。</p>
+        </div>
+        <button type="button" class="btn btn-sky btn-sm" id="calcReset">↺ 重設這一組</button>
+      </div>
+
+      <!-- results -->
+      <div class="calc-results" aria-live="polite">
+        <div class="res-top">
+          <div class="mini-res"><span>理論重力 g<sub>t</sub></span><b id="resGt">978,853.4</b><small>mGal</small></div>
+          <div class="mini-res"><span id="resCorrLabel">自由空間校正 FAC（＋）</span><b id="resFac">+308.6</b><small>mGal</small></div>
+          <div class="mini-res"><span id="resBcLabel">布蓋校正 BC（－）</span><b id="resBc">111.9</b><small>mGal</small></div>
+        </div>
+
+        <div class="gauge-block">
+          <div class="gauge-head"><span>自由空間異常 Δg<sub>fa</sub></span><b id="resFa">+111.9 mGal</b></div>
+          <div class="gauge"><div class="gauge-fill" id="gaugeFa"></div><div class="gauge-zero"></div></div>
+          <div class="gauge-scale"><span id="scaleFaMin">−300</span><span>0</span><span id="scaleFaMax">+300</span></div>
+        </div>
+        <div class="gauge-block">
+          <div class="gauge-head"><span id="resBLabel">布蓋異常 Δg<sub>B</sub></span><b id="resB">0.0 mGal</b></div>
+          <div class="gauge"><div class="gauge-fill" id="gaugeB"></div><div class="gauge-zero"></div></div>
+          <div class="gauge-scale"><span id="scaleBMin">−300</span><span>0</span><span id="scaleBMax">+300</span></div>
+        </div>
+
+        <div class="interp" id="calcInterp"></div>
+
+        <details class="formula-box" open>
+          <summary>🧾 看公式與代入的數字</summary>
+          <div id="calcFormula"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <p class="calc-disclaimer">✏️ 這是簡化教學模型：g<sub>obs</sub> 由 g<sub>t</sub>、校正項與 Δg<sub>deep</sub> 推算；忽略地形校正、潮汐、儀器漂移與緯度以外的正常重力變化。Δg<sub>B</sub> 在此模型中等於 Δg<sub>deep</sub>（完全布蓋異常的近似）。</p>
+</section>
+
+<!-- =========================================================
+     QUIZ
+     ========================================================= -->
+<section class="section wrap" id="quiz">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-lav">小測驗 · 快問快答</span>
+    <h2>四個問題，<span class="hl hl-lav">檢查你懂了沒！</span></h2>
+    <svg class="squiggle sq-lav" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">點選答案就會立刻揭曉對錯與解釋。答錯也沒關係，看看解釋再試一次！</p>
+  </div>
+
+  <div class="quiz-score card" style="border-radius:18px; padding:12px 20px; box-shadow:3px 4px 0 rgba(74,63,53,.12);">
+    <span>⭐ 答對 <b id="quizScore">0</b> / <span id="quizTotal">4</span></span>
+    <span class="small">（已作答 <span id="quizDone">0</span> / 4）</span>
+    <button type="button" class="pill" id="quizReset">↺ 重新玩</button>
+  </div>
+
+  <div class="quiz-grid">
+    <article class="card quiz-q reveal" data-correct="b">
+      <p class="q-num">Q1</p>
+      <h3>站在 1000 m 高的山上，把測站「拉回」海平面要加哪一個校正？</h3>
+      <div class="opts">
+        <button type="button" class="opt" data-opt="a">A. 布蓋校正</button>
+        <button type="button" class="opt" data-opt="b">B. 自由空間校正</button>
+        <button type="button" class="opt" data-opt="c">C. 緯度校正</button>
+      </div>
+      <p class="explain"><b>B。</b>FAC = 0.3086 × 1000 ≈ 309 mGal。離地心越遠 g 越小，所以要「加回來」。</p>
+    </article>
+
+    <article class="card quiz-q reveal" data-correct="a">
+      <p class="q-num">Q2</p>
+      <h3>陸地的布蓋平板校正，對「重力異常」是加還是減？</h3>
+      <div class="opts">
+        <button type="button" class="opt" data-opt="a">A. 減掉（扣掉岩石平板的吸引）</button>
+        <button type="button" class="opt" data-opt="b">B. 加上（把岩石平板補回來）</button>
+        <button type="button" class="opt" data-opt="c">C. 不用校正</button>
+      </div>
+      <p class="explain"><b>A。</b>山上的岩石平板從下方吸引儀器，使 g 偏大，所以要扣掉 BC = 0.0419ρh。海洋反過來：海水是虧損，所以加回 +0.0687h<sub>w</sub>。</p>
+    </article>
+
+    <article class="card quiz-q reveal" data-correct="b">
+      <p class="q-num">Q3</p>
+      <h3>台灣中央山脈的自由空間異常約 +100～+300 mGal（正高區）。這代表什麼？</h3>
+      <div class="opts">
+        <button type="button" class="opt" data-opt="a">A. 已經完全均衡</button>
+        <button type="button" class="opt" data-opt="b">B. 未達局部補償（補償不足）</button>
+        <button type="button" class="opt" data-opt="c">C. 底下有高密度隕石</button>
+      </div>
+      <p class="explain"><b>B。</b>高海拔區若已達局部均衡，自由空間異常應接近 0；正高區表示地形還沒被山根完全補償。布蓋異常約 −50～−100 mGal 則證明「有山根，但根不夠大」。</p>
+    </article>
+
+    <article class="card quiz-q reveal" data-correct="c">
+      <p class="q-num">Q4</p>
+      <h3>深海（水深 2000 m）的海洋布蓋校正，該怎麼算？</h3>
+      <div class="opts">
+        <button type="button" class="opt" data-opt="a">A. 扣掉 0.0687 × 2000 ≈ 137 mGal</button>
+        <button type="button" class="opt" data-opt="b">B. 不需要校正</button>
+        <button type="button" class="opt" data-opt="c">C. 加回 0.0687 × 2000 ≈ 137 mGal</button>
+      </div>
+      <p class="explain"><b>C。</b>海水比岩石輕，是質量虧損，所以 Δg<sub>Bs</sub> = Δg<sub>fa</sub> + 0.0687h<sub>w</sub>：把 137 mGal 加回自由空間異常。</p>
+    </article>
+  </div>
+</section>
+
+<!-- =========================================================
+     SOURCES & REFERENCES
+     ========================================================= -->
+<section class="section wrap" id="sources">
+  <div class="sec-head reveal">
+    <span class="kicker kicker-lav">資料來源</span>
+    <h2>資料來源與<span class="hl hl-lav">文獻出處</span></h2>
+    <svg class="squiggle sq-lav" viewBox="0 0 220 12" aria-hidden="true"><use href="#squig"/></svg>
+    <p class="lead" style="margin-top:12px;">這份小筆記整理了課程講義與三篇網站文章；講義圖件引用的原始研究也一併列出，方便回頭查證。</p>
+  </div>
+
+  <div class="source-grid">
+    <a class="card source-card tape reveal" style="--tape:var(--butter);" href="https://oceanicdayi.blogspot.com/2025/10/1015-1.html" target="_blank" rel="noopener">
+      <span class="src-tag">網站文章 1</span>
+      <h3>地球物理重力探勘 1015課程 -1</h3>
+      <p>重力探勘入門：牛頓萬有引力、重力加速度 g、Gal 與 mGal、重力高／重力低。</p>
+      <span class="src-link">oceanicdayi.blogspot.com/2025/10/1015-1.html ↗</span>
+    </a>
+
+    <a class="card source-card tape tilt-r reveal" style="--tape:var(--sky);" href="https://oceanicdayi.blogspot.com/2025/10/1015-2.html" target="_blank" rel="noopener">
+      <span class="src-tag">網站文章 2</span>
+      <h3>重力探勘講義 1015-2－理論重力與自由空間重力</h3>
+      <p>理論重力（1967 國際重力公式）、自由空間異常的定義與計算。</p>
+      <span class="src-link">oceanicdayi.blogspot.com/2025/10/1015-2.html ↗</span>
+    </a>
+
+    <a class="card source-card tape reveal" style="--tape:var(--mint);" href="https://oceanicdayi.blogspot.com/2025/10/1015-3.html" target="_blank" rel="noopener">
+      <span class="src-tag">網站文章 3</span>
+      <h3>1015-3－布蓋重力</h3>
+      <p>布蓋平板校正、布蓋異常的意義，以及大陸與海洋的差異。</p>
+      <span class="src-link">oceanicdayi.blogspot.com/2025/10/1015-3.html ↗</span>
+    </a>
+
+    <div class="card source-card tape tilt-r reveal" style="--tape:var(--peach);">
+      <span class="src-tag">課程講義</span>
+      <h3>重力探勘.pdf（21 頁）</h3>
+      <p>p.1–8 大地均衡與均衡異常；p.9–12 台灣布蓋異常（Masson et al., 2012 等）；p.13–14 校正公式與 Fig 2.37；p.15–19 大陸海洋、山脈、洋脊、隱沒帶；p.20–21 自由空間與布蓋異常說明。</p>
+      <span class="src-link">地物作業 8 課程講義（工作目錄）</span>
+    </div>
+  </div>
+
+  <div class="card refs-card reveal alt-radius" style="border-radius:18px;">
+    <h3>📚 參考文獻</h3>
+    <ol class="refs">
+      <li>課程講義《重力探勘.pdf》（21 頁）。圖件與公式包含 Lowrie 課本式 (2.78)、(2.79)、(2.109) 與 Fig 2.37。</li>
+      <li>地球物理重力探勘 1015 課程 -1（2025）。<a href="https://oceanicdayi.blogspot.com/2025/10/1015-1.html" target="_blank" rel="noopener">https://oceanicdayi.blogspot.com/2025/10/1015-1.html</a></li>
+      <li>重力探勘講義 1015-2－理論重力與自由空間重力（2025）。<a href="https://oceanicdayi.blogspot.com/2025/10/1015-2.html" target="_blank" rel="noopener">https://oceanicdayi.blogspot.com/2025/10/1015-2.html</a></li>
+      <li>1015-3－布蓋重力（2025）。<a href="https://oceanicdayi.blogspot.com/2025/10/1015-3.html" target="_blank" rel="noopener">https://oceanicdayi.blogspot.com/2025/10/1015-3.html</a></li>
+      <li>Lowrie, W. (2007). <i>Fundamentals of Geophysics</i> (2nd ed.). Cambridge University Press.（講義引用之式 2.78、2.79、2.109 與 Fig 2.37 出處）</li>
+      <li>Masson, F., et al. (2012). Lithospheric structure of Taiwan from gravity modelling and sequential inversion of seismological and gravity data. <i>Tectonophysics</i>, 578, 3–9. <a href="https://doi.org/10.1016/j.tecto.2012.04.012" target="_blank" rel="noopener">https://doi.org/10.1016/j.tecto.2012.04.012</a></li>
+      <li>Yen, H.-Y., et al. (1990). 台灣自由空間重力異常圖（引自講義 PDF p.11）。</li>
+      <li>Yeh, Y.-H., &amp; Yen, H.-Y. (1992). 台灣布蓋重力異常圖（引自講義 PDF p.11）。</li>
+      <li>Verma (1985)（引自講義 PDF p.20；高海拔區自由空間異常與局部補償之判準）。</li>
+      <li>mynotes.org — 自由空間異常與布蓋異常說明（講義 PDF p.20–21 引用）。<a href="http://mynotes.org/hcc/GeoCamp/Cs551.htm" target="_blank" rel="noopener">http://mynotes.org/hcc/GeoCamp/Cs551.htm</a></li>
+    </ol>
+    <p class="disclaimer">⚠️ 小提醒：本頁為課堂作業的閱讀整理；手繪圖為示意、非精確比例，台灣異常數值為講義圖件之約略讀值；小算盤為簡化模型（不計地形、潮汐校正），僅供理解概念。完整的兩題文字解答與公式推導，請見同資料夾的 <a href="read.md" target="_blank" rel="noopener"><b>read.md</b></a>。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p><span class="heart">made with ♡</span> for 地物作業 8</p>
+  <p>大地均衡 × 自由空間異常 × 布蓋異常｜手繪風互動閱讀筆記</p>
+</footer>
+
+<a class="to-top" id="toTop" href="#top" aria-label="回到頂端">↑</a>
+
+<script>
+(function(){
+  'use strict';
+  const $  = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  /* ============ progress bar & back-to-top ============ */
+  const bar = $('#progressBar'), toTop = $('#toTop');
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+    toTop.classList.toggle('show', h.scrollTop > 700);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ============ reveal on scroll ============ */
+  const revealEls = $$('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.06, rootMargin:'0px 0px -36px 0px'});
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  /* ============ nav active highlight ============ */
+  const navLinks = $$('.nav-links a');
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const navIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, {rootMargin:'-38% 0px -55% 0px'});
+    sections.forEach(s => navIO.observe(s));
+  }
+
+  /* ============ hero doodle tags ============ */
+  const heroArt = $('#heroArt'), heroToggle = $('#heroToggle');
+  function toggleHero(){
+    const on = heroArt.classList.toggle('show-tags');
+    heroToggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+    heroToggle.textContent = on ? '👆 再點一下收起來' : '👆 點一下山，看提示';
+  }
+  heroToggle.addEventListener('click', toggleHero);
+  $('#heroSvg').addEventListener('click', toggleHero);
+  $('#heroSvg').style.cursor = 'pointer';
+
+  /* =========================================================
+     MODELS — Airy / Pratt
+     ========================================================= */
+  const SEA_Y = 122, MOHO_Y = 232, D_Y = 350, PRATT_D = 30, RHO_C = 2.67, CX = 260;
+  const airyWrap = $('#airyWrap'), prattWrap = $('#prattWrap');
+  const airyMountain = $('#airyMountain'), airyRoot = $('#airyRoot'), airyRootLabel = $('#airyRootLabel');
+  const airyHLabel = $('#airyHLabel'), prattHLabel = $('#prattHLabel');
+  const prattCols = $('#prattCols');
+  const hSlider = $('#hSlider'), hOut = $('#hOut'), modelReadout = $('#modelReadout');
+  const modelBtns = $$('[data-model]');
+  let currentModel = 'airy';
+
+  const lerp = (a,b,t) => a + (b-a)*t;
+  function densityColor(rho){
+    const t = Math.max(0, Math.min(1, (rho - 2.38) / (2.70 - 2.38)));
+    const r = Math.round(lerp(255, 222, t));
+    const g = Math.round(lerp(243, 186, t));
+    const b = Math.round(lerp(214, 134, t));
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  // build Pratt columns once (5 columns, central one is dynamic)
+  const colW = 82, colGap = 2, colsX0 = 52;
+  const prattH = [0.5, 1.5, 2.0, 1.5, 0.5];
+  const prattRects = [], prattTexts = [];
+  prattH.forEach((hh, i) => {
+    const x = colsX0 + i*(colW + colGap);
+    const topY = SEA_Y - hh*30;
+    const rho = RHO_C * PRATT_D / (PRATT_D + hh);
+    const rect = document.createElementNS(SVGNS, 'rect');
+    rect.setAttribute('x', x); rect.setAttribute('y', topY);
+    rect.setAttribute('width', colW); rect.setAttribute('height', D_Y - topY);
+    rect.setAttribute('rx', 3);
+    rect.setAttribute('fill', densityColor(rho));
+    rect.setAttribute('stroke', '#4a3f35');
+    rect.setAttribute('stroke-width', '3');
+    prattCols.appendChild(rect);
+    const t = document.createElementNS(SVGNS, 'text');
+    t.setAttribute('x', x + colW/2); t.setAttribute('y', D_Y - 14);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '14');
+    t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#4a3f35');
+    t.textContent = rho.toFixed(2);
+    prattCols.appendChild(t);
+    prattRects.push(rect); prattTexts.push(t);
+  });
+
+  function updateModel(){
+    const h = parseFloat(hSlider.value);
+    hOut.textContent = h.toFixed(1) + ' km';
+
+    /* Airy */
+    const peakY = SEA_Y - h*30;
+    airyMountain.setAttribute('d',
+      'M 182 ' + SEA_Y +
+      ' C 210 ' + (SEA_Y - 6) + ', 238 ' + (peakY + 14) + ', ' + CX + ' ' + peakY +
+      ' C 284 ' + (peakY + 16) + ', 308 ' + (SEA_Y - 8) + ', 338 ' + SEA_Y + ' Z');
+    const rpx = h * 7 * 4.24;               // px (7 px per km of root)
+    const rb = MOHO_Y + rpx;
+    airyRoot.setAttribute('d',
+      'M 196 ' + MOHO_Y +
+      ' C 205 ' + (MOHO_Y + rpx*0.30) + ', 228 ' + (MOHO_Y + rpx*0.85) + ', ' + CX + ' ' + rb +
+      ' C 292 ' + (MOHO_Y + rpx*0.85) + ', 315 ' + (MOHO_Y + rpx*0.30) + ', 324 ' + MOHO_Y + ' Z');
+    airyRootLabel.setAttribute('y', Math.min(rb + 18, 372));
+    airyRootLabel.style.opacity = h > 0.15 ? '1' : '0';
+    airyHLabel.textContent = '山高 h = ' + h.toFixed(1) + ' km';
+
+    /* Pratt */
+    const rhoNew = RHO_C * PRATT_D / (PRATT_D + h);
+    const topY = SEA_Y - h*30;
+    prattRects[2].setAttribute('y', topY);
+    prattRects[2].setAttribute('height', D_Y - topY);
+    prattRects[2].setAttribute('fill', densityColor(rhoNew));
+    prattTexts[2].textContent = rhoNew.toFixed(2);
+    prattHLabel.textContent = '山高 h = ' + h.toFixed(1) + ' km';
+
+    /* readout */
+    if(currentModel === 'airy'){
+      const r = 4.24 * h;
+      modelReadout.innerHTML = '<b>Airy 讀數：</b>山高 h = <em>' + h.toFixed(1) + ' km</em> → 山根 r ≈ 4.24 × h = <em>' + r.toFixed(1) + ' km</em>。山越高，根越深，下面要「藏」更多低密度地殼來補償。';
+    } else {
+      modelReadout.innerHTML = '<b>Pratt 讀數：</b>山高 h = <em>' + h.toFixed(1) + ' km</em> → 中央柱子密度 ρ′ = 2.67 × 30 / (30 + ' + h.toFixed(1) + ') ≈ <em>' + rhoNew.toFixed(2) + ' g/cm³</em>。越高越輕，所有柱子在補償深度 D = 30 km 有相同壓力。';
+    }
+  }
+  modelBtns.forEach(btn => btn.addEventListener('click', () => {
+    currentModel = btn.dataset.model;
+    modelBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    airyWrap.hidden = currentModel !== 'airy';
+    prattWrap.hidden = currentModel !== 'pratt';
+    updateModel();
+  }));
+  hSlider.addEventListener('input', updateModel);
+  updateModel();
+
+  /* =========================================================
+     TAIWAN map toggle
+     ========================================================= */
+  const twCard = $('#taiwanCard');
+  $$('[data-tw]').forEach(btn => btn.addEventListener('click', () => {
+    twCard.dataset.mode = btn.dataset.tw;
+    $$('[data-tw]').forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }));
+
+  /* =========================================================
+     STEP CHAIN
+     ========================================================= */
+  const STEP_MODES = {
+    fa: {
+      steps:[1,2,3], now:3,
+      formula:'<span class="eq">Δg<sub>F</sub> = g<sub>m</sub> + (Δg<sub>FA</sub> + Δg<sub>T</sub> + Δg<sub>tide</sub>) − g<sub>n</sub> <small>式 (2.79)</small></span>' +
+              '<span class="small">g<sub>m</sub>：實測重力；g<sub>n</sub>：正常重力；Δg<sub>FA</sub>：自由空間校正；Δg<sub>T</sub>：地形校正；Δg<sub>tide</sub>：潮汐校正。</span>' +
+              '<span class="small" style="display:block; margin-top:5px;"><b>常用計算式：</b>Δg<sub>fa</sub> = g<sub>obs</sub> − g<sub>t</sub> + 0.3086 h</span>',
+      explain:'<b>自由空間異常：</b>把測站拉回基準面（加回 FAC），但<b>沒有扣掉山的質量</b>。所以它會緊緊跟著地形起伏——最適合拿來檢查「地形有沒有被山根補償」。'
+    },
+    bg: {
+      steps:[1,2,3,4], now:4,
+      formula:'<span class="eq">Δg<sub>B</sub> = g<sub>m</sub> + (Δg<sub>FA</sub> − Δg<sub>BP</sub> + Δg<sub>T</sub> + Δg<sub>tide</sub>) − g<sub>n</sub> <small>式 (2.78)</small></span>' +
+              '<span class="small">Δg<sub>BP</sub>：布蓋平板校正（即 BC = 0.0419ρh）；其餘符號同上。</span>' +
+              '<span class="small" style="display:block; margin-top:5px;"><b>常用計算式：</b>陸地 Δg<sub>B</sub> = Δg<sub>fa</sub> − 0.0419ρh；海洋 Δg<sub>Bs</sub> = Δg<sub>fa</sub> + 0.0687 h<sub>w</sub></span>',
+      explain:'<b>布蓋異常：</b>在自由空間異常上再<b>扣掉布蓋平板 BC</b>（Δg<sub>BP</sub>）。地形被「剷平」後，剩下的訊號才真正反映<b>地下密度差</b>——例如中央山脈西側的低值就指向山根。'
+    },
+    complete: {
+      steps:[1,2,3,4,5], now:5,
+      formula:'<span class="eq">Δg<sub>B</sub> = Δg<sub>fa</sub> − BC + TC <small>完全布蓋異常</small></span>' +
+              '<span class="small">在布蓋異常上再加回地形校正 TC（精確地形改正）。</span>' +
+              '<span class="small" style="display:block; margin-top:5px;"><b>常用計算式：</b>Δg<sub>B</sub>（完全）= Δg<sub>fa</sub> − BC + TC</span>',
+      explain:'<b>完全布蓋異常：</b>連測站附近山峰、山谷的吸引（地形校正 TC，值通常為正）也一起校正。在地形起伏大的地方，比只用無限平板近似更精準。'
+    }
+  };
+  const stepEls = $$('#stepsChain .step');
+  const stepFormula = $('#stepFormula'), stepExplain = $('#stepExplain');
+  function setStepMode(mode){
+    const cfg = STEP_MODES[mode];
+    stepEls.forEach(el => {
+      const n = parseInt(el.dataset.step, 10);
+      el.classList.toggle('on', cfg.steps.includes(n));
+      el.classList.toggle('now', n === cfg.now);
+    });
+    stepFormula.innerHTML = cfg.formula;
+    stepExplain.innerHTML = cfg.explain;
+    $$('[data-step-mode]').forEach(b => {
+      const on = b.dataset.stepMode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  $$('[data-step-mode]').forEach(b => b.addEventListener('click', () => setStepMode(b.dataset.stepMode)));
+  setStepMode('fa');
+
+  /* =========================================================
+     CURVES illustration
+     ========================================================= */
+  const X0 = 70, X1 = 612, ZERO = 272, NPTS = 30;
+  const xs = [];
+  for(let i=0;i<=NPTS;i++) xs.push(X0 + (X1 - X0) * i / NPTS);
+  const gauss = (x, c, w) => Math.exp(-Math.pow((x - c) / w, 2));
+  function terrainH(x){
+    return 62*gauss(x,160,34) + 34*gauss(x,238,22) + 78*gauss(x,352,38) + 40*gauss(x,446,26) + 48*gauss(x,520,30);
+  }
+  function smoothPath(pts){
+    if(pts.length < 2) return '';
+    let d = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for(let i=0;i<pts.length-1;i++){
+      const p0 = pts[i-1] || pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i+1];
+      const p3 = pts[i+2] || p2;
+      const c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+      const c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+      d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  const terrainPts = xs.map(x => [x, 140 - terrainH(x)]);
+  $('#terrainFill').setAttribute('d', smoothPath(terrainPts) + ' L ' + X1 + ' 140 L ' + X0 + ' 140 Z');
+  $('#terrainLine').setAttribute('d', smoothPath(terrainPts));
+  const faPts = xs.map(x => [x, ZERO - 0.85 * terrainH(x)]);
+  const bgPts = xs.map(x => [x, ZERO + 95 * gauss(x, 352, 112)]);
+  $('#faCurve').setAttribute('d', smoothPath(faPts));
+  $('#bgCurve').setAttribute('d', smoothPath(bgPts));
+
+  const curveCard = $('#curveCard');
+  const curveBtns = $$('[data-curve]');
+  curveBtns.forEach(btn => btn.addEventListener('click', () => {
+    curveCard.dataset.mode = btn.dataset.curve;
+    curveBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }));
+
+  /* =========================================================
+     CALCULATOR
+     ========================================================= */
+  const calc = {
+    mode:'land',
+    lat:$('#latRange'), h:$('#hRange'), rho:$('#rhoRange'), depth:$('#depthRange'), deep:$('#deepRange')
+  };
+  const calcInputs = [calc.lat, calc.h, calc.rho, calc.depth, calc.deep];
+  const num = (v, d=1) => v.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const signed = (v, d=1) => (v < 0 ? '−' : (v > 0 ? '+' : '')) + num(Math.abs(v), d);
+  const sgn0 = v => v === 0 ? '0' : signed(v, 0);
+
+  function setGauge(fillEl, value, vmax, scaleMinEl, scaleMaxEl){
+    const ratio = Math.min(Math.abs(value) / vmax, 1);
+    fillEl.style.width = (ratio * 50).toFixed(2) + '%';
+    fillEl.style.left = value < 0 ? (50 - ratio * 50).toFixed(2) + '%' : '50%';
+    fillEl.classList.toggle('neg', value < 0);
+    scaleMinEl.textContent = '−' + vmax;
+    scaleMaxEl.textContent = '+' + vmax;
+  }
+
+  function syncOut(){
+    $('#latOut').textContent = parseFloat(calc.lat.value).toFixed(1);
+    $('#hOut2').textContent = num(parseFloat(calc.h.value), 0);
+    $('#rhoOut').textContent = parseFloat(calc.rho.value).toFixed(2);
+    $('#depthOut').textContent = num(parseFloat(calc.depth.value), 0);
+    $('#deepOut').textContent = sgn0(parseFloat(calc.deep.value));
+  }
+
+  function compute(){
+    const phi = parseFloat(calc.lat.value);
+    const s = Math.sin(phi * Math.PI / 180);
+    const gt = 978031.85 * (1 + 0.005278895 * s*s + 0.000023462 * Math.pow(s, 4));
+    const deep = parseFloat(calc.deep.value);
+
+    let fac = 0, bc = 0, corrBSign = 1, fa = 0, bg = 0, gobs = 0;
+    let corrALabel = '', corrBLabel = '', bLabel = '', formula = '', interp = '';
+    const gtLine = '<p>g<sub>t</sub> = 978,031.85 × (1 + 0.005278895 sin²φ + 0.000023462 sin⁴φ) = <b>' + num(gt) + ' mGal</b></p>';
+
+    if(calc.mode === 'land'){
+      const h = parseFloat(calc.h.value), rho = parseFloat(calc.rho.value);
+      fac = 0.3086 * h;
+      bc = 0.0419 * rho * h;
+      gobs = gt - fac + bc + deep;
+      fa = gobs - gt + fac;          // = bc + deep
+      bg = fa - bc;                  // = deep
+      corrALabel = '自由空間校正 FAC（＋）';
+      corrBLabel = '布蓋校正 BC（－）';
+      bLabel = '布蓋異常 Δg<sub>B</sub>';
+      $('#resFac').textContent = '+ ' + num(fac);
+      $('#resBc').textContent = num(bc);
+      formula = gtLine +
+        '<p>FAC = 0.3086 × h = 0.3086 × ' + num(h,0) + ' = <b>+' + num(fac) + ' mGal</b></p>' +
+        '<p>BC = 0.0419 × ρ × h = 0.0419 × ' + rho.toFixed(2) + ' × ' + num(h,0) + ' = <b>' + num(bc) + ' mGal</b>（要扣掉）</p>' +
+        '<p>g<sub>obs</sub> = g<sub>t</sub> − FAC + BC + Δg<sub>deep</sub> = ' + num(gt) + ' − ' + num(fac) + ' + ' + num(bc) + ' + (' + sgn0(deep) + ') = <b>' + num(gobs) + ' mGal</b></p>' +
+        '<p>Δg<sub>fa</sub> = g<sub>obs</sub> − g<sub>t</sub> + FAC = BC + Δg<sub>deep</sub> = ' + num(bc) + ' + (' + sgn0(deep) + ') = <b>' + signed(fa) + ' mGal</b></p>' +
+        '<p>Δg<sub>B</sub> = Δg<sub>fa</sub> − BC = Δg<sub>deep</sub> = <b>' + signed(bg) + ' mGal</b></p>';
+
+      let bMsg, fMsg;
+      if(bg > 15) bMsg = '為正：地下有質量過剩（高密度岩體、基性侵入岩或礦體）。';
+      else if(bg < -15) bMsg = '為負：地下有質量虧損（低密度山根、沉積盆地、鹽丘等）。';
+      else bMsg = '接近 0：地下密度大致均勻，沒有明顯的側向密度差。';
+      if(h >= 500){
+        if(Math.abs(fa) <= 25) fMsg = '接近 0：高地形已被山根大致補償，接近均衡。';
+        else if(fa > 25) fMsg = '為正：高地形還沒被完全補償（補償不足）。';
+        else fMsg = '為負：可能是過度補償，或位於谷地、盆地。';
+      } else {
+        if(fa > 25) fMsg = '為正：腳下質量偏多（高密度體或地形較高）。';
+        else if(fa < -25) fMsg = '為負：腳下質量偏少（低密度體或凹陷）。';
+        else fMsg = '接近 0：大致均衡、沒有明顯的質量異常。';
+      }
+      interp = '<p><b>🎈 自由空間異常：</b>' + fMsg + '</p><p><b>🪨 布蓋異常：</b>' + bMsg + '</p>';
+
+    } else {
+      const hw = parseFloat(calc.depth.value);
+      bc = 0.0419 * (1.03 - 2.67) * hw;   // negative
+      gobs = gt + bc + deep;
+      fa = gobs - gt;                     // = bc + deep
+      bg = fa - bc;                       // = deep
+      corrALabel = '海水質量虧損 BC<sub>s</sub>（負）';
+      corrBLabel = '加回 0.0687 × h<sub>w</sub>（＋）';
+      bLabel = '海洋布蓋異常 Δg<sub>Bs</sub>';
+      $('#resFac').textContent = signed(bc);
+      $('#resBc').textContent = '+ ' + num(-bc);
+      formula = gtLine +
+        '<p>BC<sub>s</sub> = 0.0419 × (1.03 − 2.67) × h<sub>w</sub> = −0.0687 × ' + num(hw,0) + ' = <b>' + signed(bc) + ' mGal</b></p>' +
+        '<p>g<sub>obs</sub> = g<sub>t</sub> + BC<sub>s</sub> + Δg<sub>deep</sub> = ' + num(gt) + ' + (' + signed(bc) + ') + (' + sgn0(deep) + ') = <b>' + num(gobs) + ' mGal</b></p>' +
+        '<p>Δg<sub>fa</sub> = g<sub>obs</sub> − g<sub>t</sub> = BC<sub>s</sub> + Δg<sub>deep</sub> = <b>' + signed(fa) + ' mGal</b></p>' +
+        '<p>Δg<sub>Bs</sub> = Δg<sub>fa</sub> − BC<sub>s</sub> = Δg<sub>fa</sub> + 0.0687 h<sub>w</sub> = Δg<sub>deep</sub> = <b>' + signed(bg) + ' mGal</b></p>';
+
+      let bMsg;
+      if(bg > 15) bMsg = '為正：把海水換成岩石後，深部有質量過剩——通常是高密度地函淺埋，所以海洋常見到很大的正布蓋異常。';
+      else if(bg < -15) bMsg = '為負：深部有低密度體（沉積物或較厚地殼）。';
+      else bMsg = '接近 0：深部密度接近全岩石基準。';
+      let fMsg;
+      if(Math.abs(fa) <= 25) fMsg = '接近 0：大致處於均衡（像深海平原）。';
+      else if(fa > 25) fMsg = '為正：海底地形較高或深部有質量過剩（如中洋脊）。';
+      else fMsg = '為負：可能是海溝、低密度沉積物或尚未補償的凹陷。';
+      interp = '<p><b>🎈 自由空間異常：</b>' + fMsg + '</p><p><b>🌊 海洋布蓋異常：</b>' + bMsg + '</p>';
+    }
+
+    $('#resCorrLabel').innerHTML = corrALabel;
+    $('#resBcLabel').innerHTML = corrBLabel;
+    $('#resBLabel').innerHTML = bLabel;
+    $('#resGt').textContent = num(gt);
+    $('#resFa').textContent = signed(fa) + ' mGal';
+    $('#resB').textContent = signed(bg) + ' mGal';
+
+    const vmax = Math.max(300, Math.ceil(Math.max(Math.abs(fa), Math.abs(bg), 1) / 100) * 100);
+    setGauge($('#gaugeFa'), fa, vmax, $('#scaleFaMin'), $('#scaleFaMax'));
+    setGauge($('#gaugeB'), bg, vmax, $('#scaleBMin'), $('#scaleBMax'));
+    $('#calcInterp').innerHTML = interp;
+    $('#calcFormula').innerHTML = formula;
+  }
+
+  const landPresets = {
+    plain:    {lat:23.5, h:0,    rho:2.67, deep:0},
+    taiwan:   {lat:23.5, h:3000, rho:2.67, deep:-100},
+    balanced: {lat:23.5, h:2000, rho:2.67, deep:-225},
+    ore:      {lat:23.5, h:200,  rho:2.67, deep:80}
+  };
+  const oceanPresets = {
+    deepocean: {lat:23.5, depth:4000, deep:290},
+    ridge:     {lat:23.5, depth:2500, deep:210},
+    trench:    {lat:23.5, depth:7000, deep:100}
+  };
+
+  function setCalcMode(mode){
+    calc.mode = mode;
+    $$('[data-calc-mode]').forEach(b => {
+      const on = b.dataset.calcMode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.land-only').forEach(el => { el.hidden = (mode !== 'land'); });
+    $$('.ocean-only').forEach(el => { el.hidden = (mode !== 'ocean'); });
+    $('#presetsLand').hidden = (mode !== 'land');
+    $('#presetsOcean').hidden = (mode !== 'ocean');
+    if(mode === 'land'){
+      calc.lat.value = 23.5; calc.h.value = 1000; calc.rho.value = 2.67; calc.deep.value = 0;
+    } else {
+      calc.lat.value = 23.5; calc.depth.value = 4000; calc.deep.value = 290;
+    }
+    syncOut();
+    compute();
+  }
+
+  function applyPreset(name){
+    const p = (calc.mode === 'land' ? landPresets : oceanPresets)[name];
+    if(!p) return;
+    calc.lat.value = p.lat;
+    if(calc.mode === 'land'){
+      calc.h.value = p.h; calc.rho.value = p.rho; calc.deep.value = p.deep;
+    } else {
+      calc.depth.value = p.depth; calc.deep.value = p.deep;
+    }
+    syncOut();
+    compute();
+  }
+
+  calcInputs.forEach(inp => inp.addEventListener('input', () => { syncOut(); compute(); }));
+  $$('[data-calc-mode]').forEach(b => b.addEventListener('click', () => {
+    if(calc.mode !== b.dataset.calcMode) setCalcMode(b.dataset.calcMode);
+  }));
+  $$('[data-preset]').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+  $('#calcReset').addEventListener('click', () => setCalcMode(calc.mode));
+  setCalcMode('land');
+
+  /* =========================================================
+     QUIZ
+     ========================================================= */
+  const quizQs = $$('.quiz-q');
+  $('#quizTotal').textContent = quizQs.length;
+  const quizScoreEl = $('#quizScore'), quizDoneEl = $('#quizDone');
+  let quizAnswered = 0, quizCorrect = 0;
+
+  quizQs.forEach(q => {
+    const correct = q.dataset.correct;
+    const opts = $$('.opt', q);
+    opts.forEach(btn => btn.addEventListener('click', () => {
+      if(q.dataset.done === '1') return;
+      q.dataset.done = '1';
+      quizAnswered++;
+      const ok = btn.dataset.opt === correct;
+      if(ok){
+        quizCorrect++;
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        const right = opts.find(b => b.dataset.opt === correct);
+        if(right) right.classList.add('correct');
+      }
+      opts.forEach(b => { b.disabled = true; });
+      q.classList.add('answered');
+      quizScoreEl.textContent = quizCorrect;
+      quizDoneEl.textContent = quizAnswered;
+    }));
+  });
+
+  $('#quizReset').addEventListener('click', () => {
+    quizAnswered = 0; quizCorrect = 0;
+    quizScoreEl.textContent = '0';
+    quizDoneEl.textContent = '0';
+    quizQs.forEach(q => {
+      delete q.dataset.done;
+      q.classList.remove('answered');
+      $$('.opt', q).forEach(b => {
+        b.disabled = false;
+        b.classList.remove('correct', 'wrong');
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
